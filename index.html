@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World War II bombs still sleep beneath Cologne</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/scrollama"></script>
+
+  <style>
+    :root { --ink:#1a1a1a; --alert:#c55347; --paper:#f8f5ef; }
+    body { margin:0; font-family:Georgia,"Times New Roman",serif; color:var(--ink); background:var(--paper); font-size:20px; }
+
+    .prose { max-width:640px; margin:0 auto; padding:1em; }
+    .prose.top { padding-top:2em; }
+
+    .header { position:relative; background-size:cover; background-position:center 30%; min-height:70svh; margin-bottom:1em; display:flex; justify-content:center; align-items:center; color:#fff; text-shadow:0 0 50px black, 0 0 25px black, 0 2px 10px rgba(0,0,0,.9); text-align:left; }
+    .header .content { max-width:640px; padding:1em; margin:0 auto; }
+    .header h1 { font-size:2.6em; line-height:1.05; margin:0 0 .3em; color:#fff; }
+    .header .subhead { font-size:1.1em; margin:0; color:#f0f0f0; }
+    .byline { font-size:.9em; color:#666; margin:0 0 .3em; }
+    .photo-credit { font-size:.8em; color:#888; margin:0 0 1em; }
+    .prose p { line-height:1.6; }
+    .prose .subhead { font-size:1.5em; margin-top:1.5em; margin-bottom:.3em; }
+    .chart-embed { margin:1.5em 0; }
+    .ig-embed { display:flex; justify-content:center; margin:1.5em 0; }
+    .footnote { font-size:.75em; color:#666; margin-top:2em; padding-top:1.5em; border-top:1px solid #ddd; }
+    .footnote .subhead { font-size:1.2em; }
+
+    /* SCROLLY */
+    .scrolly-container { position:relative; }
+    .sticky-thing { position:sticky; top:0; height:100svh; width:100%; z-index:0; }
+    #map { height:100%; width:100%; background:#e8e4dc; }
+
+    .steps-container { position:relative; z-index:10; max-width:33rem; margin:0; margin-top:-100vh; padding-bottom:4em; pointer-events:none; }
+    .step { margin-bottom:60vh; display:flex; justify-content:flex-start; }
+    .step:first-child { margin-top:40vh; }
+    .step > div { background:rgba(248,245,239,.95); padding:1.4em 1.6em; max-width:22rem; line-height:1.5; box-shadow:0 2px 20px rgba(0,0,0,.15); pointer-events:auto; }
+    .step p { margin:0; }
+    .step-photo { width:100%; margin-top:.8em; display:block; }
+    .step-photo-credit { font-family:sans-serif; font-size:.7em; color:#888; text-align:right; margin:.2em 0 0; }
+
+    /* LEGENDA */
+    .legend { position:absolute; bottom:20px; right:20px; background:rgba(255,255,255,.92); padding:12px 14px; font-family:sans-serif; font-size:12px; line-height:1.5; box-shadow:0 1px 8px rgba(0,0,0,.2); z-index:500; display:none; }
+    .legend .row { display:flex; align-items:center; margin-bottom:3px; }
+    .legend .dot { width:14px; height:14px; border-radius:50%; margin-right:7px; background:transparent; border:2.5px solid #999; box-sizing:border-box; }
+    .legend .dot.filled { border:none; }
+    .legend .title { font-weight:bold; margin-bottom:5px; }
+    .legend .sizes { margin-top:8px; }
+    .legend .sizes .row .dot.dashed { width:14px; height:14px; background:transparent !important; border:2px dashed #999; box-sizing:border-box; }
+
+    /* ANOTAÇÕES no mapa */
+    .anot { font-family:sans-serif; font-size:12px; font-weight:bold; color:#1a1a1a; background:rgba(255,255,255,.85); padding:2px 6px; border-radius:3px; white-space:nowrap; }
+    .bomba-tip { font-family:sans-serif; font-size:12px; line-height:1.35; }
+    .bomba-tip b { color:var(--alert); }
+    .casa-sq { width:13px; height:13px; background:#3a3a3a; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.4); }
+    .hosp-cross { position:relative; width:12px; height:12px; }
+    .hosp-cross::before, .hosp-cross::after { content:""; position:absolute; background:#2b6cb0; border-radius:1px; box-shadow:0 0 1px rgba(0,0,0,.4); }
+    .hosp-cross::before { top:4px; left:0; width:12px; height:4px; }
+    .hosp-cross::after  { top:0; left:4px; width:4px; height:12px; }
+  </style>
+</head>
+<body>
+
+  <div class="header" style="background-image:url('Koeln_1945.jpg');">
+    <div class="content">
+      <h1>World War II bombs still sleep beneath Cologne</h1>
+      <p class="subhead">Eighty years after the war, this German city keeps unearthing wartime ordnance nearly every week, prompting constant evacuations that have become part of local routine.</p>
+    </div>
+  </div>
+  <div class="prose top">
+    <p class="byline">By Gustavo Queiroz</p>
+    <p class="photo-credit">Photo: U.S. Defense Visual Information Center</p>
+    <p>It doesn't take more than a week in Cologne to hear a resident explain why parts of the city center are lined with plain, almost featureless facades. The urban landscape offers few clues that this was once a place founded under the Roman Empire in 50 AD.</p>
+    <p>Cologne was among the most heavily bombed cities of the Second World War. Allied forces launched 262 air raids, dropping nearly 35,000 tons of bombs that destroyed about 90% of the historic center and killed around 20,000 people. The cathedral was struck 14 times but remained standing.</p>
+    <p>Eight decades later, the city still lives with the consequences of that devastation. Wedged between Bonn, the former capital of West Germany, and Düsseldorf, the seat of North Rhine-Westphalia, it was rebuilt quickly and cheaply after the war. Yet thousands of unexploded bombs remained. Historians estimate that between 10% and 20% of the ordnance dropped never detonated.</p>
+    <div class="chart-embed">
+      <iframe title="Bomb evacuations reach record high in Cologne" aria-label="Bar Chart" id="datawrapper-chart-e2ud7" src="https://datawrapper.dwcdn.net/e2ud7/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="185" data-external="1"></iframe>
+      <script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+    </div>
+    <p>Almost every week, one of these bombs resurfaces. The discovery has become so common that the city operates its own department dedicated to locating, defusing and removing ordnance. To break ground anywhere in Cologne, you must first commission a risk assessment.</p>
+    <p>But these munitions were never meant to remain dormant. The risk of detonation is serious enough that evacuation notices have become both routine and a running joke among residents. The saying goes that you only become a true Kölner once you've packed a bag and left your apartment so the ordnance can be defused.</p>
+    <p>In the last three years, the city has found 102 bombs, or nearly three a month. Almost 200 of them were possible to map for this project. The map below shows where unexploded ordnance has been found in Cologne and how large they were.</p>
+  </div>
+
+  <div class="scrolly-container">
+    <div class="sticky-thing">
+      <div id="map"></div>
+      <div class="legend" id="legend-langzeit">
+        <div class="row"><span class="dot filled" style="background:#e8a13a"></span> Bombs with long-delay fuze</div>
+      </div>
+      <div class="legend" id="legend-forma">
+        <div class="row"><span class="dot filled" style="background:#c55347"></span> Bombs</div>
+        <div class="row"><span class="hosp-cross" style="margin-right:7px"></span> Hospitals</div>
+      </div>
+      <div class="legend" id="legend">
+        <div class="title">Bomb type</div>
+        <div class="row"><span class="dot filled" style="background:#c55347"></span> High-explosive</div>
+        <div class="row"><span class="dot filled" style="background:#eeb480"></span> Incendiary</div>
+        <div class="row"><span class="dot filled" style="background:#b5decc"></span> Grenade</div>
+        <div class="row"><span class="dot filled" style="background:#34454c"></span> Other</div>
+        <div class="sizes">
+          <div class="title">Weight</div>
+          <div class="row"><span class="dot dashed"></span> Weight unknown</div>
+          <div class="row"><span class="dot legend-size" data-peso="125"></span> 125 kg</div>
+          <div class="row"><span class="dot legend-size" data-peso="1000"></span> 1,000 kg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-container">
+
+      <div class="step" data-step="1">
+        <div>
+          <p>Over the past decade, bombs have been found across 63 of the city's districts. The vast majority are high-explosive, typically forcing evacuations. In 2025 alone, nearly 70,000 people had to leave their homes.</p>
+          <p><em>(Hover over each point to learn more about the ordnance)</em></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div>
+          <p>The most striking case came in June 2025, when three American bombs, including two of the heaviest class, were discovered by the river. Their 1,000-meter danger zone extended across the water into the old town, forcing the evacuation of more than 20,000 people.</p>
+          <img class="step-photo" src="bombfunden.jpg" alt="Bomb disposal operation in Cologne.">
+          <p class="step-photo-credit">Stadt Köln</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div>
+          <p>It was the city's largest evacuation since the war itself. Even then, I wasn't asked to leave. Which raises the question: will I ever? The last bomb found near my place was in 2016, and I wasn't here to pack my bags.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div>
+          <p>Has a bomb ever exploded? Yes! But only on purpose. Some are far harder to handle than others. Six of the finds carried long-delay fuzes, like the one discovered on Greinstraße, designed to detonate hours or even days after impact. Eighty years later, those mechanisms are unpredictable and in many cases cannot be deactivated.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div>
+          <p>But evacuations become a real problem when bombs turn up near hospitals. In recent years, eight were discovered within 250 meters of a health unit, five of them high-explosive.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="6">
+        <div>
+          <p>Intensive-care patients had to be evacuated in 2025, when an explosive surfaced just meters from the university hospital.</p>
+          <img class="step-photo" src="bombe_lindenthal.jpg" alt="Bomb disposal near the university hospital in Lindenthal.">
+          <p class="step-photo-credit">Stadt Köln</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2 class="subhead">Size, type, and weight tell a story across the city's districts</h2>
+    <p>Not all of the finds are aircraft bombs. Records also include anti-tank grenades, anti-tank rockets, and smaller munitions. Among those with a recorded origin, 26 are identified as British and 24 as American, though most entries list no nationality.</p>
+    <p>When weight is recorded, the 250-kilogram bomb is by far the most common, accounting for more than half of all identified cases.</p>
+    <div class="chart-embed">
+      <iframe title="Across the river, Deutz is hit hardest" aria-label="Stacked Bars" id="datawrapper-chart-844T0" src="https://datawrapper.dwcdn.net/844T0/4/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="501" data-external="1"></iframe>
+      <script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+    </div>
+    <p>The distribution is uneven. Living in certain districts may force you to keep a bag packed. Deutz has produced 13 high-explosive bombs, followed by Lindenthal with 9 and Zollstock with 9. Every evacuation has been triggered by one of these.</p>
+    <p>At the other end, 23 districts have never produced a single find, and residents there can sleep well.</p>
+    <p>Below you will find a detailed explanation of how evacuations work in Cologne. It is in German, but cats.</p>
+    <div class="ig-embed">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPEUB9KigHo/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DPEUB9KigHo/" target="_blank" rel="noopener">Watch the video on Instagram</a></blockquote>
+      <script async src="//www.instagram.com/embed.js"></script>
+    </div>
+    <div class="footnote">
+      <h2 class="subhead">Methodology</h2>
+      <p>Cologne publishes address-level records of its ordnance finds only for 2014 through 2019 (<a href="https://www.offenedaten-koeln.de/dataset/kampfmittelfunde-koeln" target="_blank" rel="noopener">offenedaten-koeln.de</a>). For 2025 and 2026, the only public traces with addresses are the city's own press releases, issued mainly when a find forces an evacuation, and the years 2020 to 2024 are missing entirely. A formal request for the missing years has been filed under Germany's freedom-of-information law.</p>
+      <p>Addresses were geocoded with Nominatim/OpenStreetMap. Finds outside of Cologne but documented by the city are left off the map. Annual evacuation totals (2023&ndash;2025), however, come from the city's official year-end summaries, a more complete source than the individual press releases, but one that doesn't contain addresses. The city's schools and hospitals locations were also taken from Cologne's open data portal.</p>
+      <p>This website is based on the scrollytelling template by <a href="https://github.com/jsoma/page-templates/" target="_blank" rel="noopener">Jonathan Soma</a>.</p>
+    </div>
+  </div>
+
+  <script>
+    var bombas = [{"lat":50.886724,"lon":7.070536,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Humboldtstr. 75"},{"lat":50.925535,"lon":6.929723,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Universitätsstr."},{"lat":50.947375,"lon":6.844267,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"2 Granaten","endereco":"Kölner Str. / Westhovener Aue"},{"lat":50.969427,"lon":6.90266,"peso":null,"categoria":"Incendiary","ano":2014,"tipo":"Stabbrand","endereco":"Jüssenstr. 23"},{"lat":50.890529,"lon":7.063902,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Ohmstr."},{"lat":50.865432,"lon":7.007025,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Granate","endereco":"Bahnhofstr. (19) Sürth"},{"lat":51.002362,"lon":6.92028,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Granate","endereco":"Lüttich Kaserne"},{"lat":50.964009,"lon":7.045819,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Granate","endereco":"Colonia-Allee Ecke Eggerbachstr."},{"lat":50.870483,"lon":6.986712,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Granate","endereco":"Kelvinstr.16"},{"lat":50.865752,"lon":7.037732,"peso":50,"categoria":"High-explosive","ano":2014,"tipo":"Bombe 50 KG","endereco":"Unterm Berg"},{"lat":50.946702,"lon":7.00112,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Istanbulstraße"},{"lat":51.051631,"lon":6.836653,"peso":10,"categoria":"Grenade","ano":2014,"tipo":"8,8 Panzergranate","endereco":"Straberger Weg"},{"lat":50.917519,"lon":6.999969,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Poller Holzweg"},{"lat":50.856762,"lon":6.932123,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Granate","endereco":"Im Rheintal"},{"lat":50.92279,"lon":6.947634,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Volksgartenstr. 52"},{"lat":50.945045,"lon":6.832822,"peso":6,"categoria":"Grenade","ano":2014,"tipo":"7,5 Granate","endereco":"Brauweilerstr. 16"},{"lat":50.93136,"lon":6.931597,"peso":500,"categoria":"High-explosive","ano":2014,"tipo":"5 u. 10 Zentner","endereco":"Zülpicher Wall 70"},{"lat":50.982433,"lon":6.89231,"peso":7,"categoria":"High-explosive","ano":2014,"tipo":"7,5 KG-Bombe","endereco":"Am Butzweilerhof (IKEA-Parkplatz)"},{"lat":50.917519,"lon":6.999969,"peso":null,"categoria":"Other","ano":2014,"tipo":"kein Fund","endereco":"Poller Holzweg"},{"lat":50.957094,"lon":6.975687,"peso":1000,"categoria":"High-explosive","ano":2014,"tipo":"20 Zentner","endereco":"Niederländer Ufer"},{"lat":50.903773,"lon":7.047608,"peso":null,"categoria":"High-explosive","ano":2014,"tipo":"2x5 Zentner","endereco":"Schwarzer Weg"},{"lat":50.966538,"lon":6.983577,"peso":500,"categoria":"High-explosive","ano":2014,"tipo":"10 Zentner","endereco":"Riehl SBK"},{"lat":50.919092,"lon":6.980649,"peso":500,"categoria":"High-explosive","ano":2014,"tipo":"10 Zentner","endereco":"Am Schnellert/Poller Kirchweg"},{"lat":50.902032,"lon":6.976697,"peso":null,"categoria":"Grenade","ano":2014,"tipo":"Amerikanische Wurfgranate 6 cm","endereco":"Unter den Ulmen 37"},{"lat":50.940948,"lon":6.8977,"peso":null,"categoria":"Other","ano":2014,"tipo":"Gartenzaunfundament","endereco":"Kornelimünsterstr. 30 "},{"lat":50.915823,"lon":6.9888,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner ","endereco":"Jakob-Kneip-Str."},{"lat":51.016214,"lon":6.848061,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner englisch","endereco":"Johannes-Prassel-Str. 82"},{"lat":50.865378,"lon":7.040471,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner unbezündert","endereco":"Hauptstraße 98, Köln-Zündorf"},{"lat":50.870884,"lon":7.007986,"peso":125,"categoria":"High-explosive","ano":2014,"tipo":"2,5 Zentner","endereco":"Am Feldrain/Sürther Feld"},{"lat":50.917429,"lon":7.003796,"peso":null,"categoria":"High-explosive","ano":2014,"tipo":"Bombensplitter","endereco":"Poller Holzweg 9"},{"lat":50.875798,"lon":7.018294,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"2 x 5 Zentner amerik.","endereco":"Hammerschmidtstraße 102"},{"lat":50.930942,"lon":6.982272,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Gebrüder-Coblenz-Str."},{"lat":50.952889,"lon":6.933046,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner","endereco":"Gleisdreieck"},{"lat":50.900103,"lon":7.024954,"peso":250,"categoria":"High-explosive","ano":2014,"tipo":"5 Zentner n. bezündert","endereco":"Amselstr.1"},{"lat":50.97418,"lon":7.071868,"peso":null,"categoria":"Incendiary","ano":2015,"tipo":"Stabbrand","endereco":"Kemperbachstr. ggü. 28"},{"lat":50.921208,"lon":6.944008,"peso":null,"categoria":"Grenade","ano":2015,"tipo":"5 Granaten/Munition","endereco":"Vorgebirgswall 4"},{"lat":50.923968,"lon":6.895567,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner/1Zentner","endereco":"Werthmannstr."},{"lat":50.966979,"lon":7.078918,"peso":125,"categoria":"High-explosive","ano":2015,"tipo":"2,5 Zentner","endereco":"Rademacherweg"},{"lat":50.932692,"lon":6.974305,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner/ Langzeit/gesprengt","endereco":"Deutzer Ring"},{"lat":50.858701,"lon":7.079765,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner","endereco":"Am Bahnhof 59 (Wahn)"},{"lat":50.905751,"lon":6.954361,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"2 x 5 Zentner, 1x Langzeit","endereco":"Fritz-Hecker-Str. "},{"lat":50.966368,"lon":6.990239,"peso":1000,"categoria":"High-explosive","ano":2015,"tipo":"20 Zentner","endereco":"Kuhweg"},{"lat":50.917921,"lon":6.844729,"peso":50,"categoria":"High-explosive","ano":2015,"tipo":"50 Kg Bombe","endereco":"Dürener Str. Ecke Militärring"},{"lat":50.991355,"lon":6.93354,"peso":null,"categoria":"Incendiary","ano":2015,"tipo":"Stabbrand","endereco":"Simonskaul"},{"lat":50.970753,"lon":7.044397,"peso":125,"categoria":"High-explosive","ano":2015,"tipo":"2,5 Zentner ","endereco":"Holweider Marktplatz"},{"lat":50.907681,"lon":6.969224,"peso":80,"categoria":"High-explosive","ano":2015,"tipo":"80 kg","endereco":"Cäsarstr. 7"},{"lat":50.923444,"lon":6.929924,"peso":500,"categoria":"High-explosive","ano":2015,"tipo":"10 Zentner","endereco":"Nikolausstr. 55"},{"lat":50.942201,"lon":6.975247,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner engl.","endereco":"Rhein/ Entschärfung Mülh. Hafen"},{"lat":50.984712,"lon":6.890207,"peso":5,"categoria":"High-explosive","ano":2015,"tipo":"5 kg","endereco":"Adolf-Grimme-Allee 2"},{"lat":50.92,"lon":6.85685,"peso":null,"categoria":"High-explosive","ano":2015,"tipo":"5 Zenner","endereco":"Horbeller Str."},{"lat":50.930192,"lon":6.954157,"peso":null,"categoria":"Other","ano":2015,"tipo":"Gasflasche","endereco":"Mengelbergstr. "},{"lat":50.939803,"lon":6.972234,"peso":500,"categoria":"High-explosive","ano":2015,"tipo":"10 Zentner","endereco":"Hermann-Pünder-Str."},{"lat":50.868884,"lon":6.922477,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner","endereco":"Am Kreuzweg"},{"lat":50.911471,"lon":7.001792,"peso":1000,"categoria":"High-explosive","ano":2015,"tipo":"20 Zentner","endereco":"Im Wasserfeld 81"},{"lat":50.945991,"lon":6.989033,"peso":null,"categoria":"High-explosive","ano":2015,"tipo":"Bombenboden","endereco":"Pfälzischer Ring "},{"lat":50.908994,"lon":6.999097,"peso":500,"categoria":"High-explosive","ano":2015,"tipo":"10 Zentner","endereco":"In der Gracht 9"},{"lat":50.980446,"lon":6.922141,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner","endereco":"Longericher Str. 187"},{"lat":50.902103,"lon":6.976235,"peso":null,"categoria":"Grenade","ano":2015,"tipo":"Granate, Spreng","endereco":"Unter den Ulmen 8"},{"lat":50.919735,"lon":7.06237,"peso":250,"categoria":"High-explosive","ano":2015,"tipo":"5 Zentner","endereco":"Alter Deutzer Postweg"},{"lat":50.980446,"lon":6.922141,"peso":500,"categoria":"High-explosive","ano":2015,"tipo":"10 Zentner engl.","endereco":"Longericher Str. 187"},{"lat":50.980446,"lon":6.922141,"peso":500,"categoria":"High-explosive","ano":2015,"tipo":"10 Zentner engl.","endereco":"Longericher Str. 187"},{"lat":50.899625,"lon":6.953473,"peso":null,"categoria":"Incendiary","ano":2015,"tipo":"Brandbombe","endereco":"Brühler Str. 233"},{"lat":50.953492,"lon":6.983249,"peso":null,"categoria":"High-explosive","ano":2015,"tipo":"50kg","endereco":"Mülheimer Hafen"},{"lat":50.891517,"lon":7.023968,"peso":null,"categoria":"Incendiary","ano":2015,"tipo":"Brandbombe","endereco":"Uferstraße 71"},{"lat":50.945416,"lon":6.948783,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner englisch","endereco":"Kyotostr."},{"lat":50.904599,"lon":6.924826,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner englisch","endereco":"Karl-Begas-Str. ggü. 3"},{"lat":50.951659,"lon":6.907885,"peso":15,"categoria":"Incendiary","ano":2016,"tipo":"15 KG Brandbombe","endereco":"Leyendeckerstr. 2"},{"lat":50.912015,"lon":6.935627,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner englisch, nicht bezündert","endereco":"Gottesweg 87"},{"lat":50.938328,"lon":6.959104,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner amerik. ","endereco":"Rathauspl."},{"lat":50.855756,"lon":7.116883,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Granate","endereco":"Planitzweg"},{"lat":50.931065,"lon":6.982682,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Granate","endereco":"Gebrüder-Coblenz-Straße 14"},{"lat":50.897092,"lon":6.947224,"peso":125,"categoria":"High-explosive","ano":2016,"tipo":"2,5 Zentner","endereco":"Brühler Str. 300"},{"lat":50.927177,"lon":6.90959,"peso":125,"categoria":"High-explosive","ano":2016,"tipo":"2,5 Zentner","endereco":"Lindenthalgürtel 100"},{"lat":50.845821,"lon":7.006611,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner /gesprengt","endereco":"Heinrich-Klein-Str."},{"lat":50.986353,"lon":7.008268,"peso":125,"categoria":"High-explosive","ano":2016,"tipo":"2,5 Zentner ","endereco":"Luzerner Weg 72"},{"lat":50.981752,"lon":6.892829,"peso":null,"categoria":"High-explosive","ano":2016,"tipo":"GP 20 Übungsbombe","endereco":"Rudi-Conin-Str."},{"lat":50.908532,"lon":6.863481,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Panzergranate","endereco":"Horbeller Str. 48"},{"lat":50.979233,"lon":6.86154,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Munitionsfund","endereco":"Ingendorfer Weg 20"},{"lat":50.979527,"lon":7.069749,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Granate","endereco":"Dellbrücker Hauptstr. 152"},{"lat":50.966368,"lon":6.990239,"peso":500,"categoria":"High-explosive","ano":2016,"tipo":"10 Zentner","endereco":"Kuhweg"},{"lat":50.946476,"lon":6.845302,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner eng. Heckzünder","endereco":"Hertzstr./Ohmstr."},{"lat":50.933367,"lon":6.824383,"peso":6,"categoria":"Other","ano":2016,"tipo":"7,5cm PzSprGra","endereco":"Am Rapohl"},{"lat":50.854391,"lon":6.99043,"peso":null,"categoria":"Incendiary","ano":2016,"tipo":"40 cm Brandbombe","endereco":"Rheinkilometer 672"},{"lat":50.945886,"lon":6.970415,"peso":null,"categoria":"Incendiary","ano":2016,"tipo":"Brandbombe","endereco":"Rheinparkweg 1"},{"lat":50.999712,"lon":6.94004,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Granate","endereco":"Geestemünder Str. 20"},{"lat":50.934801,"lon":6.838321,"peso":null,"categoria":"Grenade","ano":2016,"tipo":"Panzergranate","endereco":"Ostlandstr. 39"},{"lat":50.943449,"lon":6.984864,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner eng. Heckzünder","endereco":"Brügelmannstr."},{"lat":50.986269,"lon":6.940315,"peso":250,"categoria":"High-explosive","ano":2016,"tipo":"5 Zentner, unbezündert","endereco":"Mönchsgasse 25"},{"lat":50.937021,"lon":7.064739,"peso":125,"categoria":"High-explosive","ano":2017,"tipo":"2,5 Zentner amerikanisch, 2 Zünder","endereco":"Neubrücker Ring 18"},{"lat":50.900837,"lon":7.008504,"peso":125,"categoria":"High-explosive","ano":2017,"tipo":"2,5 Zentner, amerikanisch","endereco":"Westhovener Aue"},{"lat":50.981752,"lon":6.892829,"peso":null,"categoria":"Grenade","ano":2017,"tipo":"Granate","endereco":"Rudi-Conin-Str."},{"lat":50.900837,"lon":7.008504,"peso":43,"categoria":"Grenade","ano":2017,"tipo":"155 er Granate","endereco":"Westhovener Aue"},{"lat":50.997593,"lon":6.913337,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner","endereco":"Longericher Str. 181a"},{"lat":50.960785,"lon":6.968352,"peso":null,"categoria":"Other","ano":2017,"tipo":"Hülse","endereco":"Amsterdamer Str. 34"},{"lat":50.942526,"lon":6.845868,"peso":null,"categoria":"Grenade","ano":2017,"tipo":"Stabgranate","endereco":"Kantstr.1"},{"lat":50.871514,"lon":6.982157,"peso":125,"categoria":"High-explosive","ano":2017,"tipo":"2,5 Zentner, amerikanisch","endereco":"Merrillweg 12"},{"lat":50.984684,"lon":6.888979,"peso":null,"categoria":"Other","ano":2017,"tipo":"2,5 englisch","endereco":"Butzweilerhofallee"},{"lat":50.906374,"lon":6.95382,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner  englisch","endereco":"Neuenahrer Str. 5"},{"lat":50.94081,"lon":7.003935,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner englisch","endereco":"Höfestr. 22"},{"lat":50.913771,"lon":6.985725,"peso":null,"categoria":"Incendiary","ano":2017,"tipo":"Stabbrandbombe","endereco":"Käulchensweg 2"},{"lat":50.929824,"lon":6.976228,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner  englisch","endereco":"Cherusker Str."},{"lat":50.936948,"lon":7.012374,"peso":null,"categoria":"Incendiary","ano":2017,"tipo":"Stabbrandbombe","endereco":"Kapellenstr. 51"},{"lat":50.936948,"lon":7.012374,"peso":null,"categoria":"Incendiary","ano":2017,"tipo":"Stabbrandbombe","endereco":"Kapellenstr. 51"},{"lat":50.929646,"lon":6.897004,"peso":null,"categoria":"Incendiary","ano":2017,"tipo":"Stabbrandbombe","endereco":"Stadtwald"},{"lat":50.984476,"lon":6.887751,"peso":125,"categoria":"High-explosive","ano":2017,"tipo":"2,5 Zentner Englisch","endereco":"Butzweilerhofallee 2"},{"lat":50.919217,"lon":6.893503,"peso":50,"categoria":"High-explosive","ano":2017,"tipo":"1 Zentner amerikanisch","endereco":"Viktor-Schnitzlerstr. 41"},{"lat":51.019267,"lon":6.917858,"peso":500,"categoria":"High-explosive","ano":2017,"tipo":"10 Zentner amerikanisch","endereco":"Neusser Landstr. 4"},{"lat":50.856412,"lon":7.112037,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner","endereco":"Flughafenstr. 1 (Militärischer Bereich)"},{"lat":50.98455,"lon":6.892666,"peso":20,"categoria":"High-explosive","ano":2017,"tipo":"20 KG Kleinbombe engl. Bauart","endereco":"Anna-Lindhstr. Ecke Butzweilerhofallee"},{"lat":50.867782,"lon":7.138961,"peso":null,"categoria":"Grenade","ano":2017,"tipo":"Granate","endereco":"Flughafen Köln/Bonn"},{"lat":50.849687,"lon":6.975462,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner englisch","endereco":"Godorfer Hauptstr. 79"},{"lat":50.903585,"lon":7.030848,"peso":250,"categoria":"High-explosive","ano":2017,"tipo":"5 Zentner amerikanisch","endereco":"Ingeborgstr. 15"},{"lat":50.9107,"lon":7.018891,"peso":500,"categoria":"High-explosive","ano":2018,"tipo":"10 Zentner zwei Zünder","endereco":"Drieschstr. 6"},{"lat":50.901874,"lon":7.054864,"peso":500,"categoria":"High-explosive","ano":2018,"tipo":"10 Zentner","endereco":"Hohenstaufenstr. 20"},{"lat":50.944936,"lon":6.972803,"peso":null,"categoria":"Other","ano":2018,"tipo":"Rohr","endereco":"Rheinparkweg"},{"lat":50.902812,"lon":7.053674,"peso":250,"categoria":"High-explosive","ano":2018,"tipo":"5 Zentner","endereco":"Bahnhofplatz 7a"},{"lat":50.890779,"lon":7.022341,"peso":null,"categoria":"Incendiary","ano":2018,"tipo":"Stabbrandbombe","endereco":"Ufer Str. (Haus Berger)"},{"lat":50.92971,"lon":6.919444,"peso":250,"categoria":"High-explosive","ano":2018,"tipo":"5 Zentner, ohne Zünder","endereco":"Schallstr. 6"},{"lat":50.948725,"lon":6.986423,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Granate (50-60 cm lang)","endereco":"Deutz-Mülheimer-Str. 129"},{"lat":50.953492,"lon":6.983249,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner, amerikanisch","endereco":"Mülheimer-Hafen"},{"lat":50.894488,"lon":7.056009,"peso":null,"categoria":"Incendiary","ano":2019,"tipo":"Stabbrandbombe","endereco":"Ensener Weg (Weiss), Ackerfläche zwischen Dauergrünland und Haus Auenweg 140"},{"lat":50.898908,"lon":6.982292,"peso":null,"categoria":"Other","ano":2019,"tipo":"2 Kampfmittel in Kleingartenanlage","endereco":"Militärringstr./ Unterer Kommarweg"},{"lat":50.994647,"lon":7.059931,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Waldbad Dünnwald, vermeintliche Granate stellte sich als Holzstück heraus","endereco":"Peter-Baum-Weg"},{"lat":50.927834,"lon":6.992207,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"5 Zenter","endereco":"Kannebäckerstraße 64"},{"lat":50.866573,"lon":6.99366,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"Bombenträger für Streubomben","endereco":"Emil-Hoffmann-Straße/Tor 3"},{"lat":50.910595,"lon":7.071378,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Hansestr. 52"},{"lat":50.910595,"lon":7.071378,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"5 Zenter","endereco":"Hansestr. 52 / Westhovener Aue"},{"lat":50.951934,"lon":6.914414,"peso":null,"categoria":"Other","ano":2019,"tipo":"Wasserrohr","endereco":"Venloer Str. 372"},{"lat":50.983525,"lon":7.025039,"peso":null,"categoria":"Incendiary","ano":2019,"tipo":"Brandbombe auf Spiel- und Bolzplatz","endereco":"von-Bodelschwingh-Str."},{"lat":50.901845,"lon":6.935052,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"5 Zenter, Langzeitzünder","endereco":"Kendenicher Str. 85"},{"lat":50.954966,"lon":6.999472,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Grünstr."},{"lat":51.00061,"lon":6.851549,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Erlenweg"},{"lat":50.917376,"lon":6.933055,"peso":null,"categoria":"Other","ano":2019,"tipo":"Objekt in Eierfrom, ca. 40 cm lang","endereco":"Leybergstr. 1"},{"lat":50.927803,"lon":6.927622,"peso":null,"categoria":"Other","ano":2019,"tipo":"Batterien eines Panzers ","endereco":"Albertus-Magnus-Platz"},{"lat":50.927803,"lon":6.927622,"peso":null,"categoria":"Incendiary","ano":2019,"tipo":"rauchende Phosphorbombe","endereco":"Albertus-Magnus-Platz"},{"lat":51.039221,"lon":6.935587,"peso":0,"categoria":"Grenade","ano":2019,"tipo":"3,7 cm Sprenggranate amer. Bauart","endereco":"Kasselberger Weg Ecke Auf dem Herbst"},{"lat":50.965955,"lon":6.893305,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner englisch","endereco":"Erlenweg 39"},{"lat":50.912338,"lon":7.079622,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner, Ohne Zünder","endereco":"Eiler Str. 3"},{"lat":50.912338,"lon":7.079622,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"2 x 5 Zentner (deutsch u. amerikanisch), ohne Zünder","endereco":"Eiler Str. 3"},{"lat":50.875204,"lon":6.919056,"peso":500,"categoria":"High-explosive","ano":2019,"tipo":"10 Zentner, amerikanisch Heckzünder","endereco":"Harry-Kloepfer-Straße 1"},{"lat":50.903453,"lon":6.924624,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner englisch, Langzeitzünder","endereco":"Geisbergstr. 47 a"},{"lat":51.002052,"lon":6.878984,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner englisch, Aufschlagzünder","endereco":"Robert-Koch-Str./ Gyrhofstr."},{"lat":50.947845,"lon":6.998676,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Granate (50-60 cm lang); bewegt","endereco":"Kalkberg"},{"lat":50.989495,"lon":6.985565,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"Signalbombe, leer,","endereco":"Egonstr.76"},{"lat":50.957371,"lon":6.961161,"peso":null,"categoria":"Other","ano":2019,"tipo":"Rohr","endereco":"Neusser Wall 33"},{"lat":50.913495,"lon":6.937869,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner englisch, Langzeitzünder","endereco":"Briedeler Str. 14"},{"lat":51.039221,"lon":6.935587,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Granate","endereco":"Kasselberger Weg"},{"lat":50.948303,"lon":6.913615,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner englisch, Aufschlagzünder","endereco":"Grüner Weg Ehrenfeld"},{"lat":51.041221,"lon":6.849765,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Granate","endereco":"Am Escher Weg"},{"lat":50.917383,"lon":6.930771,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Leybergstraße"},{"lat":50.891968,"lon":6.986714,"peso":null,"categoria":"High-explosive","ano":2019,"tipo":"50Kg, amerikanisch, ohne Zünder","endereco":"Konrad-Adenauer-Straße 25"},{"lat":50.930689,"lon":6.99494,"peso":null,"categoria":"Other","ano":2019,"tipo":"KBD Verdachtspunkt nicht bestätigt, Schlacke","endereco":"Gremberger Str."},{"lat":50.990801,"lon":6.960527,"peso":null,"categoria":"Incendiary","ano":2019,"tipo":"amerikanische Phosphorgranate mit 81mm Durchmesser","endereco":"Merkenicher Str. 206"},{"lat":50.934511,"lon":7.014667,"peso":500,"categoria":"High-explosive","ano":2019,"tipo":"10 Zentner, englisch, Heckzünder","endereco":"Kapellenstr. 65, 51103 Köln"},{"lat":50.988462,"lon":6.886313,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Sprengranate (Meldung an Putzer)","endereco":"Richard-Byrdstr./Melli-Beesestr."},{"lat":50.924682,"lon":6.909459,"peso":500,"categoria":"High-explosive","ano":2019,"tipo":"10 zentner amerikanisch, Heckzünder","endereco":"Scheffelstr.30"},{"lat":50.901474,"lon":6.993037,"peso":500,"categoria":"High-explosive","ano":2019,"tipo":"Sprengung 10 Zentner","endereco":"Weidenweg"},{"lat":50.932692,"lon":6.974305,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Front- und Heckzünder","endereco":"Deutzer Ring"},{"lat":50.959428,"lon":7.02323,"peso":125,"categoria":"High-explosive","ano":2019,"tipo":"2,5 Zentner mit Heckaufschlagzünder","endereco":"Wuppertaler Str. 30"},{"lat":50.91146,"lon":6.935041,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Karlheinz-Steimel-Weg"},{"lat":50.91146,"lon":6.935041,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Karlheinz-Steimel-Weg"},{"lat":50.91146,"lon":6.935041,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Karlheinz-Steimel-Weg"},{"lat":50.91146,"lon":6.935041,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Karlheinz-Steimel-Weg"},{"lat":50.855717,"lon":7.024152,"peso":null,"categoria":"Other","ano":2019,"tipo":"Panzerabwehrrakete ","endereco":"Loorweg 87 (Po Langel)"},{"lat":50.952378,"lon":6.924317,"peso":null,"categoria":"Grenade","ano":2019,"tipo":"Nebelgranate","endereco":"Subbelrather Str."},{"lat":50.903449,"lon":7.025098,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Am Westhover Berg 39"},{"lat":50.894488,"lon":7.056009,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner mit Heckaufschlagzünder","endereco":"Ensener Weg  "},{"lat":50.93345,"lon":6.87978,"peso":500,"categoria":"High-explosive","ano":2025,"tipo":"eine britische 10-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Olympiaweg 20"},{"lat":50.911878,"lon":6.884876,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"eine amerikanische 5-Zentner-Bombe mit einem Heckaufschlagzünder","endereco":"Gleueler Straße"},{"lat":50.9241,"lon":6.920596,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"5-Zentner-Weltkriegsbombe","endereco":"Joseph-Stelzmann-Straße 20"},{"lat":50.97311,"lon":6.895497,"peso":50,"categoria":"High-explosive","ano":2026,"tipo":"amerikanische 50-Kilo-Bomben mit Aufschlagzünder","endereco":"Köhlstraße in Köln-Ossendorf "},{"lat":50.933818,"lon":7.063192,"peso":null,"categoria":"Other","ano":2026,"tipo":"2 Kampfmittel ","endereco":"Neubrück, Kalk"},{"lat":50.977025,"lon":6.921605,"peso":500,"categoria":"High-explosive","ano":2026,"tipo":"eine 10-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Robert-Perthel-Straße 2"},{"lat":50.870391,"lon":7.004893,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"eine englische 5-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Sürther Straße/Grüngürtelstraße"},{"lat":50.939885,"lon":7.065149,"peso":125,"categoria":"High-explosive","ano":2026,"tipo":"eine amerikanische 2.5-Zentner-Bombe (125 Kilogramm) mit Heckaufschlagzünder","endereco":"Rather Kirchweg/Pohlstadtsweg"},{"lat":50.959837,"lon":6.966619,"peso":500,"categoria":"High-explosive","ano":2026,"tipo":"eine amerikanische 10-Zentner-Bombe (500 Kilogramm) mit Front- und Heckaufschlagzünder","endereco":"Florastraße Köln-Nippes"},{"lat":50.924712,"lon":6.978078,"peso":125,"categoria":"High-explosive","ano":2026,"tipo":"eine amerikanisch-britische 125-Kilo-Bombe mit Heckaufschlagzünder","endereco":"Siegburger Str. 110"},{"lat":50.886028,"lon":7.064852,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"eine amerikanische 5-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Röntgenstraße in Köln-Porz"},{"lat":50.922653,"lon":6.933963,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"eine 5-Zentner-Bombe mit Langzeitzünder","endereco":"Greinstraße in Köln-Sülz"},{"lat":50.883776,"lon":7.013239,"peso":125,"categoria":"High-explosive","ano":2025,"tipo":"eine englische 2.5-Zentner-Bombe (125 Kilogramm) mit einem Heckaufschlagzünder","endereco":"Fuchskaulenweg"},{"lat":50.888025,"lon":7.007647,"peso":125,"categoria":"High-explosive","ano":2026,"tipo":"eine amerikanische 2.5-Zentner-Bombe (125 Kilogramm) mit Aufschlagzünder","endereco":"Adalbert-Stifter-Weg "},{"lat":50.882386,"lon":6.987778,"peso":250,"categoria":"High-explosive","ano":2025,"tipo":"eine englische 5-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Schillingsrotter Str. 99"},{"lat":50.922531,"lon":6.898156,"peso":500,"categoria":"High-explosive","ano":2026,"tipo":"eine amerikanische 10-Zentner-Bombe mit Heckaufschlagzünder","endereco":"Am Mönchshof 2-4"},{"lat":50.977831,"lon":6.968305,"peso":50,"categoria":"High-explosive","ano":2026,"tipo":"eine 50-Kilo-Bombe","endereco":"Nesselrodestraße 32"},{"lat":50.934079,"lon":6.969689,"peso":1000,"categoria":"High-explosive","ano":2025,"tipo":"20-Zentner-Bombe","endereco":"Deutzer Werft"},{"lat":50.934079,"lon":6.969689,"peso":1000,"categoria":"High-explosive","ano":2025,"tipo":"20-Zentner-Bombe","endereco":"Deutzer Werft"},{"lat":50.934079,"lon":6.969689,"peso":500,"categoria":"High-explosive","ano":2025,"tipo":"10-Zentner-Bombe","endereco":"Deutzer Werft"},{"lat":50.984684,"lon":6.888979,"peso":125,"categoria":"High-explosive","ano":2017,"tipo":"2,5 Zentner englisch","endereco":"Butzweilerhofallee"},{"lat":50.984684,"lon":6.888979,"peso":50,"categoria":"High-explosive","ano":2017,"tipo":"1 Zentner amerikanisch","endereco":"Butzweilerhofallee"},{"lat":50.989365,"lon":6.917661,"peso":500,"categoria":"High-explosive","ano":2019,"tipo":"10 Zentner","endereco":"Longericher Str. 335"},{"lat":50.989365,"lon":6.917661,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Longericher Str. 335"},{"lat":50.989365,"lon":6.917661,"peso":250,"categoria":"High-explosive","ano":2019,"tipo":"5 Zentner","endereco":"Longericher Str. 335"}];
+    var hospitais = [{"nome":"Eduardus-Krankenhaus","lat":50.932765794919426,"lon":6.980326546143378},{"nome":"Ev. Krankenhaus Weyertal","lat":50.92739107899349,"lon":6.925404727265111},{"nome":"MediaPark Klinik","lat":50.94856357395167,"lon":6.947520427330491},{"nome":"Krankenhaus Merheim","lat":50.93934850304727,"lon":7.050221210598762},{"nome":"Klinik am Ring","lat":50.93113880121899,"lon":6.941230946567068},{"nome":"RehaNova","lat":50.93950581887633,"lon":7.050370730226712},{"nome":"Universitätskliniken","lat":50.92433959062282,"lon":6.918107153810357},{"nome":"Krankenhaus Porz am Rhein","lat":50.89247247109242,"lon":7.052081198527064},{"nome":"PAN Klinik am Neumarkt","lat":50.93700112733265,"lon":6.9485541835926234},{"nome":"Alexianer Krankenhaus","lat":50.89844773578895,"lon":7.042189353090831},{"nome":"St. Antonius Krankenhaus","lat":50.910580164046316,"lon":6.966391972410137},{"nome":"St.Hildegardis Krankenhaus","lat":50.93123301959693,"lon":6.923612419856032},{"nome":"St. Vinzenz-Hospital","lat":50.966844854606094,"lon":6.94686211014294},{"nome":"St. Agatha Krankenhaus","lat":50.987343725593526,"lon":6.960174409845518},{"nome":"Privatklinik Dr. Stettner","lat":50.93516788993143,"lon":6.937558894926674},{"nome":"St. Marien-Hospital","lat":50.947327668067885,"lon":6.962282255799502},{"nome":"St. Franziskus-Hospital","lat":50.95416850192399,"lon":6.917501744665656},{"nome":"Forum Klinik","lat":50.94836657169222,"lon":6.946839490329841},{"nome":"Mattner-Klinik","lat":50.881230437040905,"lon":7.056883550702858},{"nome":"MEDECO Zahnklinik Zentrum","lat":50.937292479551814,"lon":6.954693288684282},{"nome":"Zentrum für Zahnmedizin","lat":50.947477681094085,"lon":6.947562942526103},{"nome":"CardioCliniC","lat":50.9410123981417,"lon":7.009349248883462},{"nome":"Dreifaltigkeits-Krankenh.","lat":50.93681117631153,"lon":6.905116117520666},{"nome":"St. Elisabeth Krankenhaus","lat":50.923820918707186,"lon":6.8976217202510215},{"nome":"Beethoven 5.13","lat":50.93249404763531,"lon":6.93909791462823},{"nome":"Kinderkrankenhaus","lat":50.96246493833916,"lon":6.966328805926448},{"nome":"Krkhs. der Augustinerinnen","lat":50.925415535081726,"lon":6.957345027340524},{"nome":"Krankenhaus Holweide","lat":50.96677512592217,"lon":7.056096469402905},{"nome":"Rhein. Kliniken Köln (LKH)","lat":50.93499755376144,"lon":7.052137155223757},{"nome":"Ev. Krkhs. Kalk","lat":50.94113817113256,"lon":7.009327074670853},{"nome":"Heilig-Geist-Krankenhaus","lat":50.99194960109174,"lon":6.924450363460378},{"nome":"links vom Rhein","lat":50.88902148107557,"lon":6.992173430552961},{"nome":"Tagesklinik Alteburger Str","lat":50.92228691356167,"lon":6.961146670471945},{"nome":"Park-Klinik Köln","lat":50.936813629914816,"lon":6.90479976458664},{"nome":"MEDECO Zahnklinik Mülheim","lat":50.96275952295097,"lon":7.0056476349687715}];
+
+    var CASA = [50.94565839474757, 6.946416626515501];
+    var BOMBA_CASA = [50.945416, 6.948783]; // Kyotostr
+    var UNIKLINIK = [50.92434, 6.918107];
+    var DEUTZER_WERFT = [50.934079, 6.969689];
+    var BOMBA_ER  = [50.9241, 6.920596]; // Joseph-Stelzmann
+    var BOMBA_LANGZEIT = [50.922653, 6.933963]; // Greinstraße
+
+    function cor(cat){
+      if(cat==="High-explosive")return"#c55347";
+      if(cat==="Incendiary")return"#eeb480";
+      if(cat==="Grenade")return"#b5decc";
+      return"#34454c";
+    }
+    function raio(peso){ if(!peso) return 4; return 4 + Math.sqrt(peso)/4; }
+
+    // a legenda usa a MESMA funcao raio() do mapa, nunca valores digitados a mao
+    document.querySelectorAll(".legend-size").forEach(function(el){
+      var peso = parseFloat(el.dataset.peso);
+      var d = raio(peso) * 2;
+      el.style.width = d + "px";
+      el.style.height = d + "px";
+    });
+
+    var map = L.map("map",{scrollWheelZoom:false}).setView([50.9375,6.9603],12);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(map);
+
+    // camada de bombas (sempre visível)
+    var camadaBombas = L.layerGroup();
+    bombas.forEach(function(b){
+      var pesoDesconhecido = (b.peso === null);
+      var m = L.circleMarker([b.lat,b.lon],{
+        radius: raio(b.peso),
+        color: cor(b.categoria),
+        weight: pesoDesconhecido ? 1.5 : 1,
+        dashArray: pesoDesconhecido ? "2,3" : null,
+        fillOpacity: pesoDesconhecido ? .35 : .7
+      });
+      // tooltip ao passar o mouse: ano, tipo, endereço
+      var pesoTxt = b.peso ? (b.peso + " kg") : "weight unknown";
+      m.bindTooltip(
+        '<b>'+b.endereco+'</b><br>'+b.ano+' · '+b.tipo+'<br>'+pesoTxt,
+        {direction:"top", sticky:true, className:"bomba-tip"}
+      );
+      m.addTo(camadaBombas);
+    });
+    camadaBombas.addTo(map);
+
+    // camada de hospitais (escondida por padrão) — quadrados azuis
+    var iconeHospital = L.divIcon({ className:"", html:'<div class="hosp-cross"></div>', iconSize:[12,12], iconAnchor:[6,6] });
+    var camadaHospitais = L.layerGroup();
+    hospitais.forEach(function(h){
+      L.marker([h.lat,h.lon],{icon:iconeHospital}).addTo(camadaHospitais).bindPopup(h.nome);
+    });
+
+    // camada Langzeitzünder (espoletas de tempo) — laranja, só no passo 4
+    var camadaLangzeit = L.layerGroup();
+    bombas.forEach(function(b){
+      if(b.tipo && b.tipo.toLowerCase().indexOf("langzeit") !== -1){
+        L.circleMarker([b.lat,b.lon],{
+          radius: raio(b.peso), color:"#e8a13a", weight:2, fillColor:"#e8a13a", fillOpacity:.9
+        }).addTo(camadaLangzeit)
+         .bindTooltip('<b>'+b.endereco+'</b><br>'+b.ano+' · long-delay fuze', {direction:"top", sticky:true, className:"bomba-tip"});
+      }
+    });
+
+    // camada de anotações (troca por passo)
+    var camadaAnot = L.layerGroup().addTo(map);
+
+    // ícones especiais (casa e cruz de hospital em destaque)
+    var iconeCruzGrande = L.divIcon({ className:"", html:'<div class="hosp-cross" style="width:16px;height:16px"></div>', iconSize:[16,16], iconAnchor:[8,8] });
+    var iconeCasa = L.divIcon({ className:"", html:'<div class="casa-sq"></div>', iconSize:[13,13], iconAnchor:[6,6] });
+
+    // rótulo de texto ao lado de um ponto; a cor (opcional) pinta o fundo
+    function rotulo(latlng, texto, corFundo){
+      var estilo = corFundo ? ' style="background:'+corFundo+';color:#fff"' : '';
+      var icon = L.divIcon({
+        className: "",
+        html: '<div class="anot"'+estilo+'>'+texto+'</div>',
+        iconSize: null,
+        iconAnchor: [-10, 2]    // empurra o texto pra direita do ponto
+      });
+      L.marker(latlng, {icon: icon, interactive: false}).addTo(camadaAnot);
+    }
+
+    var vistas = {
+      1:{centro:[50.9375,6.9603],zoom:12},
+      2:{centro:DEUTZER_WERFT,zoom:15},
+      3:{centro:CASA,zoom:16},
+      4:{centro:[50.9375,6.9603],zoom:12},
+      5:{centro:[50.9375,6.9603],zoom:12},
+      6:{centro:UNIKLINIK,zoom:16}
+    };
+
+    function passo(n){
+      var v=vistas[n];
+      if(v) map.flyTo(v.centro,v.zoom,{duration:1.2});
+
+      // bloco 4 = Langzeitzünder: só elas aparecem (esconde as bombas normais)
+      if(n==4){
+        map.removeLayer(camadaBombas);
+        camadaLangzeit.addTo(map);
+      } else {
+        camadaBombas.addTo(map);
+        map.removeLayer(camadaLangzeit);
+      }
+
+      // hospitais só nos passos 5 e 6
+      if(n==5 || n==6){ camadaHospitais.addTo(map); } else { map.removeLayer(camadaHospitais); }
+
+      // legendas
+      document.getElementById("legend").style.display = (n==1) ? "block" : "none";
+      document.getElementById("legend-forma").style.display = (n==5) ? "block" : "none";
+      document.getElementById("legend-langzeit").style.display = (n==4) ? "block" : "none";
+
+      // anotações
+      camadaAnot.clearLayers();
+      if(n==2){
+        L.circleMarker(DEUTZER_WERFT,{radius:7,color:"#c55347",weight:2,fillColor:"#c55347",fillOpacity:1}).addTo(camadaAnot);
+        rotulo(DEUTZER_WERFT,"Deutzer Werft · 20,000 evacuated","#c55347");
+      }
+      if(n==3){
+        L.marker(CASA,{icon:iconeCasa,interactive:false}).addTo(camadaAnot);
+        rotulo(CASA,"I live around here");
+        L.circleMarker(BOMBA_CASA,{radius:7,color:"#c55347",weight:2,fillColor:"#c55347",fillOpacity:1}).addTo(camadaAnot);
+        rotulo(BOMBA_CASA,"250 kg bomb · 220 m","#c55347");
+      }
+      if(n==4){
+        L.circleMarker(BOMBA_LANGZEIT,{radius:7,color:"#e8a13a",weight:2,fillColor:"#e8a13a",fillOpacity:1}).addTo(camadaAnot);
+        rotulo(BOMBA_LANGZEIT,"Greinstraße · long-delay fuze","#e8a13a");
+      }
+      if(n==6){
+        L.marker(UNIKLINIK,{icon:iconeCruzGrande,interactive:false}).addTo(camadaAnot);
+        rotulo(UNIKLINIK,"University Hospital");
+        L.polyline([UNIKLINIK,BOMBA_ER],{color:"#c55347",weight:2,dashArray:"4"}).addTo(camadaAnot);
+        L.circleMarker(BOMBA_ER,{radius:7,color:"#c55347",weight:2,fillColor:"#c55347",fillOpacity:1}).addTo(camadaAnot);
+        rotulo(BOMBA_ER,"250 kg bomb · 176 m","#c55347");
+      }
+    }
+
+    var scroller=scrollama();
+    scroller.setup({step:".step",offset:.6}).onStepEnter(function(resp){
+      passo(parseInt(resp.element.dataset.step));
+    });
+    window.addEventListener("resize",scroller.resize);
+  </script>
+</body>
+</html>

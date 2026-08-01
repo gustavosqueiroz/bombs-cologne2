@@ -1,0 +1,193 @@
+﻿data;endereco;tipo;peso;categoria;ano;titulo;link;coordenadas;bairro;lat;lon;hospital_proximo;dist_hospital;dist_casa
+16.01.2014;Humboldtstr. 75;5 Zentner;250.0;High-explosive;2014;;;50.8867237, 7.0705357;Porz;50.8867237;7.0705357;Mattner-Klinik;1136.0;10960.550546194107
+30.01.2014;Universitätsstr.;5 Zentner;250.0;High-explosive;2014;;;50.9255352, 6.9297233;Lindenthal;50.9255352;6.9297233;Ev. Krankenhaus Weyertal;366.0;2566.47623690085
+03.02.2014;Kölner Str. / Westhovener Aue;2 Granaten;;Grenade;2014;;;50.9473755, 6.8442669;Lövenich;50.9473755;6.8442669;Park-Klinik Köln;4401.0;7121.617312580533
+06.02.2014;Jüssenstr. 23;Stabbrand;;Incendiary;2014;;;50.969427, 6.9026602;Ossendorf;50.969427;6.9026602;St. Franziskus-Hospital;1990.0;3977.568993054269
+17.02.2014;Ohmstr.;5 Zentner;250.0;High-explosive;2014;;;50.8905292, 7.0639019;Porz;50.8905292;7.0639019;Krankenhaus Porz am Rhein;857.0;10334.22688174431
+19.02.2014;Bahnhofstr. (19) Sürth;Granate;;Grenade;2014;;;50.8654323, 7.0070249;Sürth;50.8654323;7.0070249;links vom Rhein;2822.0;9955.245405065201
+06.03.2014;Lüttich Kaserne;Granate;;Grenade;2014;;;51.0023618, 6.9202797;Longerich;51.0023618;6.9202797;Heilig-Geist-Krankenhaus;1336.0;6296.089868660576
+17.03.2014;Colonia-Allee Ecke Eggerbachstr.;Granate;;Grenade;2014;;;50.9640093, 7.0458188;Holweide;50.9640093;7.0458188;Krankenhaus Holweide;783.0;7271.990616493507
+19.03.2014;Kelvinstr.16;Granate;;Grenade;2014;;;50.8704825, 6.9867124;Hahnwald;50.8704825;6.9867124;links vom Rhein;2097.0;8896.63277981127
+19.03.2014;Unterm Berg;Bombe 50 KG;50.0;High-explosive;2014;;;50.8657523, 7.0377317;Zündorf;50.8657523;7.0377317;Mattner-Klinik;2184.0;11025.41134477193
+16.04.2014;Istanbulstraße;5 Zentner;250.0;High-explosive;2014;;;50.9467024, 7.0011202;Kalk;50.9467024;7.0011202;Ev. Krkhs. Kalk;845.0;3868.606007916194
+12.05.2014;Straberger Weg;8,8 Panzergranate;10.2;Grenade;2014;;;51.0516313, 6.8366527;Roggendorf/Thenhoven;51.0516313;6.8366527;Heilig-Geist-Krankenhaus;9042.0;13992.23285859052
+24.05.2014;Poller Holzweg;5 Zentner;250.0;High-explosive;2014;;;50.9175189, 6.999969;Gremberg;50.9175189;6.999969;Eduardus-Krankenhaus;2184.0;4955.321727698759
+02.06.2014;Im Rheintal;Granate;;Grenade;2014;;;50.8567618, 6.9321229;Meschenich;50.8567618;6.9321229;links vom Rhein;5534.0;9996.482923551917
+06.06.2014;Volksgartenstr. 52;5 Zentner;250.0;High-explosive;2014;;;50.9227896, 6.9476344;Südstadt;50.9227896;6.9476344;Krkhs. der Augustinerinnen;741.0;2610.5113630828605
+30.06.2014;Brauweilerstr. 16;7,5 Granate;6.8;Grenade;2014;;;50.9450453, 6.8328223;Lövenich;50.9450453;6.8328223;St. Elisabeth Krankenhaus;5118.0;7923.59377617918
+09.07.2014;Zülpicher Wall 70;5 u. 10 Zentner;500.0;High-explosive;2014;;;50.9313597, 6.9315967;Neustadt/Süd;50.9313597;6.9315967;Beethoven 5.13;541.0;1934.7692762400213
+11.07.2014;Am Butzweilerhof (IKEA-Parkplatz);7,5 KG-Bombe;7.5;High-explosive;2014;;;50.9824328, 6.8923102;Ossendorf;50.9824328;6.8923102;Heilig-Geist-Krankenhaus;2486.0;5502.9452583655975
+12.07.2014;Poller Holzweg;kein Fund;;Other;2014;;;50.9175189, 6.999969;Gremberg;50.9175189;6.999969;Eduardus-Krankenhaus;2184.0;4955.321727698759
+15.07.2014;Niederländer Ufer;20 Zentner;1000.0;High-explosive;2014;;;50.9570943, 6.9756867;Riehl;50.9570943;6.9756867;Kinderkrankenhaus;887.0;2410.121446478447
+17.07.2014;Schwarzer Weg;2x5 Zentner;;High-explosive;2014;;;50.9037725, 7.0476077;Gremberghoven;50.9037725;7.0476077;Alexianer Krankenhaus;704.0;8550.662444918584
+23.07.2014;Riehl SBK;10 Zentner;500.0;High-explosive;2014;;;50.9665378, 6.9835774;Riehl;50.9665378;6.9835774;Kinderkrankenhaus;1290.0;3472.2040012448897
+05.08.2014;Am Schnellert/Poller Kirchweg;10 Zentner;500.0;High-explosive;2014;;;50.9190917, 6.9806485;Deutz;50.9190917;6.9806485;St. Antonius Krankenhaus;1376.0;3878.3804351113527
+12.08.2014;Unter den Ulmen 37;Amerikanische Wurfgranate 6 cm;;Grenade;2014;;;50.9020316, 6.9766971;Marienburg;50.9020316;6.9766971;St. Antonius Krankenhaus;1194.0;5368.80021968893
+09.08.2014;Kornelimünsterstr. 30 ;Gartenzaunfundament;;Other;2014;;;50.9409485, 6.8977004;Braunsfeld;50.9409485;6.8977004;Park-Klinik Köln;677.0;3428.2136782445928
+29.08.2014;Jakob-Kneip-Str.;5 Zentner ;250.0;High-explosive;2014;;;50.9158234, 6.9887999;Gremberg;50.9158234;6.9887999;St. Antonius Krankenhaus;1676.0;4525.128090643269
+15.09.2014;Johannes-Prassel-Str. 82;5 Zentner englisch;250.0;High-explosive;2014;;;51.0162139, 6.8480612;Esch;51.0162139;6.8480612;Heilig-Geist-Krankenhaus;5987.0;10366.048842622464
+23.09.2014;Hauptstraße 98, Köln-Zündorf;5 Zentner unbezündert;250.0;High-explosive;2014;;;50.8653778, 7.0404712;Zündorf;50.8653778;7.0404712;links vom Rhein;4857.0;9030.500523942887
+09.10.2014;Am Feldrain/Sürther Feld;2,5 Zentner;125.0;High-explosive;2014;;;50.8708843, 7.0079859;Sürth;50.8708843;7.0079859;links vom Rhein;2302.0;9442.43833397795
+18.10.2014;Poller Holzweg 9;Bombensplitter;;High-explosive;2014;;;50.9174295, 7.0037963;Gremberg;50.9174295;7.0037963;Eduardus-Krankenhaus;2369.0;5169.4510181632295
+22.10.2014;Hammerschmidtstraße 102;2 x 5 Zentner amerik.;250.0;High-explosive;2014;;;50.8757981, 7.0182942;Rodenkirchen;50.8757981;7.0182942;links vom Rhein;4340.0;7877.530281932981
+31.10.2014;Gebrüder-Coblenz-Str.;5 Zentner;250.0;High-explosive;2014;;;50.9309415, 6.9822717;Deutz;50.9309415;6.9822717;Eduardus-Krankenhaus;244.0;3063.9222449334
+17.11.2014;Gleisdreieck;5 Zentner;250.0;High-explosive;2014;;;50.9528886, 6.9330465;Neuehrenfeld;50.9528886;6.9330465;Forum Klinik;1089.0;1165.2277081025052
+12.12.2014;Amselstr.1;5 Zentner n. bezündert;250.0;High-explosive;2014;;;50.9001033, 7.0249539;Westhoven;50.9001033;7.0249539;Alexianer Krankenhaus;1223.0;7551.172357506514
+28.01.2015;Kemperbachstr. ggü. 28;Stabbrand;;Incendiary;2015;;;50.9741796, 7.0718681;Dellbrück;50.9741796;7.0718681;Krankenhaus Holweide;1377.0;9353.107577416276
+30.01.2015;Vorgebirgswall 4;5 Granaten/Munition;;Grenade;2015;;;50.9212085, 6.9440078;Südstadt;50.9212085;6.9440078;Krkhs. der Augustinerinnen;1045.0;2786.6801086780865
+09.02.2015;Werthmannstr.;5 Zentner/1Zentner;250.0;High-explosive;2015;;;50.9239679, 6.8955667;Lindenthal;50.9239679;6.8955667;St. Elisabeth Krankenhaus;145.0;4310.089427143883
+02.03.2015;Rademacherweg;2,5 Zentner;125.0;High-explosive;2015;;;50.9669789, 7.0789175;Dellbrück;50.9669789;7.0789175;Krankenhaus Holweide;1598.0;9597.677949649738
+09.03.2015;Deutzer Ring;5 Zentner/ Langzeit/gesprengt;250.0;High-explosive;2015;;;50.9326919, 6.9743046;Deutz;50.9326919;6.9743046;Eduardus-Krankenhaus;422.0;2495.9286908861527
+16.04.2015;Am Bahnhof 59 (Wahn);5 Zentner;250.0;High-explosive;2015;;;50.858701, 7.079765;Wahn;50.858701;7.079765;Mattner-Klinik;2976.0;13522.711391137871
+18.05.2015;Fritz-Hecker-Str. ;2 x 5 Zentner, 1x Langzeit;250.0;High-explosive;2015;;;50.9057512, 6.9543607;Zollstock;50.9057512;6.9543607;St. Antonius Krankenhaus;1000.0;4541.119406226951
+27.05.2015;Kuhweg;20 Zentner;1000.0;High-explosive;2015;;;50.9663682, 6.9902391;Niehl;50.9663682;6.9902391;MEDECO Zahnklinik Mülheim;1151.0;3827.746432686659
+09.07.2015;Dürener Str. Ecke Militärring;50 Kg Bombe;50.0;High-explosive;2015;;;50.9179212, 6.8447295;Marsdorf;50.9179212;6.8447295;St. Elisabeth Krankenhaus;3765.0;7758.177295155898
+17.07.2015;Simonskaul;Stabbrand;;Incendiary;2015;;;50.9913554, 6.9335403;Longerich;50.9913554;6.9335403;Heilig-Geist-Krankenhaus;640.0;5090.643398041873
+29.07.2015;Holweider Marktplatz;2,5 Zentner ;125.0;High-explosive;2015;;;50.9707531, 7.0443968;Holweide;50.9707531;7.0443968;Krankenhaus Holweide;931.0;7417.285733771109
+30.07.2015;Cäsarstr. 7;80 kg;80.0;High-explosive;2015;;;50.9076811, 6.9692235;Bayenthal;50.9076811;6.9692235;St. Antonius Krankenhaus;379.0;4588.604798434851
+04.08.2015;Nikolausstr. 55;10 Zentner;500.0;High-explosive;2015;;;50.9234437, 6.9299244;Sülz;50.9234437;6.9299244;Ev. Krankenhaus Weyertal;541.0;2771.298437140407
+12.08.2015;Rhein/ Entschärfung Mülh. Hafen;5 Zentner engl.;250.0;High-explosive;2015;;;50.9422007, 6.9752474;Deutz;50.9422007;6.9752474;St. Marien-Hospital;1072.0;2104.2923660593174
+20.08.2015;Adolf-Grimme-Allee 2;5 kg;5.0;High-explosive;2015;;;50.9847121, 6.8902074;Ossendorf;50.9847121;6.8902074;Heilig-Geist-Krankenhaus;2528.0;5789.033819667518
+27.08.2015;Horbeller Str.;5 Zenner;;High-explosive;2015;;;50.9199996, 6.85685;Marsdorf;50.9199996;6.85685;St. Elisabeth Krankenhaus;2889.0;6889.25767689942
+27.08.2015;Mengelbergstr. ;Gasflasche;;Other;2015;;;50.9301921, 6.9541572;Altstadt-Süd;50.9301921;6.9541572;Krkhs. der Augustinerinnen;576.0;1875.918819285178
+27.08.2015;Hermann-Pünder-Str.;10 Zentner;500.0;High-explosive;2015;;;50.9398028, 6.9722341;Deutz;50.9398028;6.9722341;Eduardus-Krankenhaus;966.0;1978.7525464217917
+22.09.2015;Am Kreuzweg;5 Zentner;250.0;High-explosive;2015;;;50.8688837, 6.9224771;Meschenich;50.8688837;6.9224771;links vom Rhein;5378.0;8757.206162331426
+23.09.2015;Im Wasserfeld 81;20 Zentner;1000.0;High-explosive;2015;;;50.9114712, 7.0017918;Gremberg;50.9114712;7.0017918;Universitätskliniken;1812.0;3955.7897211701566
+02.10.2015;Pfälzischer Ring ;Bombenboden;;High-explosive;2015;;;50.9459915, 6.9890329;Deutz;50.9459915;6.9890329;Ev. Krkhs. Kalk;1521.0;3021.605456277187
+20.10.2015;In der Gracht 9;10 Zentner;500.0;High-explosive;2015;;;50.9089941, 6.9990966;Gremberg;50.9089941;6.9990966;links vom Rhein;2273.0;5572.396841147506
+17.11.2015;Longericher Str. 187;5 Zentner;250.0;High-explosive;2015;;;50.980446, 6.9221406;Bilderstöckchen;50.980446;6.9221406;Heilig-Geist-Krankenhaus;1289.0;4151.588740752734
+17.11.2015;Unter den Ulmen 8;Granate, Spreng;;Grenade;2015;;;50.9021032, 6.9762355;Marienburg;50.9021032;6.9762355;St. Antonius Krankenhaus;1168.0;5348.5684414817715
+03.12.2015;Alter Deutzer Postweg;5 Zentner;250.0;High-explosive;2015;;;50.9197346, 7.0623699;Gremberghoven;50.9197346;7.0623699;Rhein. Kliniken Köln (LKH);1842.0;8677.547316618404
+11.12.2015;Longericher Str. 187;10 Zentner engl.;500.0;High-explosive;2015;;;50.980446, 6.9221406;Bilderstöckchen;50.980446;6.9221406;Heilig-Geist-Krankenhaus;1289.0;4151.588740752734
+14.12.2015;Longericher Str. 187;10 Zentner engl.;500.0;High-explosive;2015;;;50.980446, 6.9221406;Bilderstöckchen;50.980446;6.9221406;Heilig-Geist-Krankenhaus;1289.0;4151.588740752734
+14.12.2015;Brühler Str. 233;Brandbombe;;Incendiary;2015;;;50.8996255, 6.9534731;Raderthal;50.8996255;6.9534731;St. Antonius Krankenhaus;1518.0;5210.501135091925
+15.12.2015;Mülheimer Hafen;50kg;;High-explosive;2015;;;50.9534922, 6.9832491;Mülheim;50.9534922;6.9832491;Kinderkrankenhaus;1549.0;2737.4926198455214
+22.12.2015;Uferstraße 71;Brandbombe;;Incendiary;2015;;;50.8915171, 7.0239681;Rodenkirchen;50.8915171;7.0239681;St. Antonius Krankenhaus;3109.0;6142.347407518896
+26.01.2016;Kyotostr.;5 Zentner englisch;250.0;High-explosive;2016;;;50.9454158, 6.9487832;Altstadt-Nord;50.9454158;6.9487832;Zentrum für Zahnmedizin;245.0;221.55044910055366
+15.02.2016;Karl-Begas-Str. ggü. 3;5 Zentner englisch;250.0;High-explosive;2016;;;50.9045991, 6.9248257;Klettenberg;50.9045991;6.9248257;Universitätskliniken;2245.0;4860.382158852479
+15.02.2016;Leyendeckerstr. 2;15 KG Brandbombe;15.0;Incendiary;2016;;;50.951659, 6.9078848;Ehrenfeld;50.951659;6.9078848;St. Franziskus-Hospital;729.0;2730.7522022008125
+15.02.2016;Gottesweg 87;5 Zentner englisch, nicht bezündert;250.0;High-explosive;2016;;;50.9120153, 6.935627;Zollstock;50.9120153;6.935627;Universitätskliniken;1840.0;3873.312645979053
+03.03.2016;Rathauspl.;5 Zentner amerik. ;250.0;High-explosive;2016;;;50.9383285, 6.9591037;Altstadt-Nord;50.9383285;6.9591037;Privatklinik Dr. Stettner;432.0;1214.1461132827187
+26.04.2016;Planitzweg;Granate;;Grenade;2016;;;50.8557563, 7.1168829;Grengel;50.8557563;7.1168829;links vom Rhein;5511.0;10096.248114830276
+11.05.2016;Gebrüder-Coblenz-Straße 14;Granate;;Grenade;2016;;;50.9310647, 6.9826821;Deutz;50.9310647;6.9826821;Beethoven 5.13;393.0;1883.5979150818225
+14.05.2016;Brühler Str. 300;2,5 Zentner;125.0;High-explosive;2016;;;50.8970925, 6.947224;Raderthal;50.8970925;6.947224;St. Antonius Krankenhaus;2014.0;5465.86588334659
+27.06.2016;Lindenthalgürtel 100;2,5 Zentner;125.0;High-explosive;2016;;;50.9271775, 6.9095902;Lindenthal;50.9271775;6.9095902;Universitätskliniken;675.0;3311.923367273448
+03.08.2016;Heinrich-Klein-Str.;5 Zentner /gesprengt;250.0;High-explosive;2016;;;50.8458206, 7.0066106;Langel;50.8458206;7.0066106;links vom Rhein;4909.0;11950.39057793837
+11.08.2016;Luzerner Weg 72;2,5 Zentner ;125.0;High-explosive;2016;;;50.9863527, 7.0082676;Mülheim;50.9863527;7.0082676;MEDECO Zahnklinik Mülheim;2630.0;6242.212938139975
+23.08.2016;Rudi-Conin-Str.;GP 20 Übungsbombe;;High-explosive;2016;;;50.9817525, 6.8928293;Ossendorf;50.9817525;6.8928293;Heilig-Geist-Krankenhaus;2487.0;5422.906757468739
+25.08.2016;Horbeller Str. 48;Panzergranate;;Grenade;2016;;;50.9085316, 6.8634806;Junkersdorf;50.9085316;6.8634806;St. Elisabeth Krankenhaus;2936.0;7138.220941027506
+26.08.2016;Ingendorfer Weg 20;Munitionsfund;;Grenade;2016;;;50.9792333, 6.8615399;Mengenich;50.9792333;6.8615399;Heilig-Geist-Krankenhaus;4625.0;6954.6511462461785
+19.09.2016;Dellbrücker Hauptstr. 152;Granate;;Grenade;2016;;;50.9795267, 7.0697489;Dellbrück;50.9795267;7.0697489;Krankenhaus Holweide;1710.0;9429.893744247685
+29.09.2016;Kuhweg;10 Zentner;500.0;High-explosive;2016;;;50.9663682, 6.9902391;Niehl;50.9663682;6.9902391;MEDECO Zahnklinik Mülheim;1151.0;3827.746432686659
+05.10.2016;Hertzstr./Ohmstr.;5 Zentner eng. Heckzünder;250.0;High-explosive;2016;;;50.9464757, 6.8453025;Lövenich;50.9464757;6.8453025;Park-Klinik Köln;4305.0;7048.065276160562
+05.10.2016;Am Rapohl;7,5cm PzSprGra;6.8;Other;2016;;;50.9333667, 6.824383;Weiden;50.9333667;6.824383;Privatklinik Dr. Stettner;322.0;1658.162217971367
+11.10.2016;Rheinkilometer 672;40 cm Brandbombe;;Incendiary;2016;;;50.854391149380724, 6.990430047138435;Godorf;50.854391149380724;6.990430047138435;links vom Rhein;3853.0;10679.896886596978
+13.10.2016;Rheinparkweg 1;Brandbombe;;Incendiary;2016;;;50.9458861, 6.9704153;Deutz;50.9458861;6.9704153;St. Marien-Hospital;592.0;1717.6131381523362
+21.10.2016;Geestemünder Str. 20;Granate;;Grenade;2016;;;50.9997123, 6.9400399;Niehl;50.9997123;6.9400399;Heilig-Geist-Krankenhaus;1391.0;5959.88215621072
+04.11.2016;Ostlandstr. 39;Panzergranate;;Grenade;2016;;;50.9348009, 6.8383211;Weiden;50.9348009;6.8383211;St. Elisabeth Krankenhaus;4332.0;7644.65134418131
+22.11.2016;Brügelmannstr.;5 Zentner eng. Heckzünder;250.0;High-explosive;2016;;;50.9434494, 6.9848637;Deutz;50.9434494;6.9848637;Eduardus-Krankenhaus;1230.0;2747.061292554755
+25.11.2016;Mönchsgasse 25;5 Zentner, unbezündert;250.0;High-explosive;2016;;;50.9862691, 6.9403151;Weidenpesch;50.9862691;6.9403151;Heilig-Geist-Krankenhaus;1278.0;4468.081960617309
+04.01.2017;Neubrücker Ring 18;2,5 Zentner amerikanisch, 2 Zünder;125.0;High-explosive;2017;;;50.9370206, 7.0647387;Neubrück;50.9370206;7.0647387;Rhein. Kliniken Köln (LKH);911.0;8389.002301333554
+12.01.2017;Westhovener Aue;2,5 Zentner, amerikanisch;125.0;High-explosive;2017;;;50.9008374, 7.0085037;Westhoven;50.9008374;7.0085037;links vom Rhein;1743.0;6688.870660534993
+12.01.2017;Rudi-Conin-Str.;Granate;;Grenade;2017;;;50.9817525, 6.8928293;Ossendorf;50.9817525;6.8928293;Heilig-Geist-Krankenhaus;2487.0;5422.906757468739
+26.01.2017;Westhovener Aue;155 er Granate;43.0;Grenade;2017;;;50.9008374, 7.0085037;Westhoven;50.9008374;7.0085037;links vom Rhein;1743.0;6688.870660534993
+15.02.2017;Longericher Str. 181a;5 Zentner;250.0;High-explosive;2017;;;50.997593, 6.9133373;Longerich;50.997593;6.9133373;Heilig-Geist-Krankenhaus;999.0;6148.5696275318705
+20.03.2017;Amsterdamer Str. 34;Hülse;;Other;2017;;;50.9607848, 6.9683517;Riehl;50.9607848;6.9683517;Kinderkrankenhaus;234.0;2255.5478956372467
+27.03.2017;Kantstr.1;Stabgranate;;Grenade;2017;;;50.9425259, 6.8458684;Weiden;50.9425259;6.8458684;Park-Klinik Köln;4178.0;7020.833849752338
+03.04.2017;Merrillweg 12;2,5 Zentner, amerikanisch;125.0;High-explosive;2017;;;50.8715138, 6.9821566;Hahnwald;50.8715138;6.9821566;links vom Rhein;2070.0;8689.369450411581
+12.04.2017;Butzweilerhofallee;2,5 englisch;;Other;2017;;;50.9846836, 6.8889794;Ossendorf;50.9846836;6.8889794;Heilig-Geist-Krankenhaus;1298.0;4055.8788623318947
+08.05.2017;Neuenahrer Str. 5;5 Zentner  englisch;250.0;High-explosive;2017;;;50.9063739, 6.9538201;Zollstock;50.9063739;6.9538201;St. Antonius Krankenhaus;998.0;4467.616208081274
+12.05.2017;Höfestr. 22;5 Zentner englisch;250.0;High-explosive;2017;;;50.9408101, 7.0039353;Kalk;50.9408101;7.0039353;Ev. Krkhs. Kalk;380.0;4110.350103076212
+13.05.2017;Käulchensweg 2;Stabbrandbombe;;Incendiary;2017;;;50.9137709, 6.9857253;Gremberg;50.9137709;6.9857253;St. Antonius Krankenhaus;1401.0;4563.336725445007
+18.05.2017;Cherusker Str.;5 Zentner  englisch;250.0;High-explosive;2017;;;50.9298241, 6.9762283;Deutz;50.9298241;6.9762283;Eduardus-Krankenhaus;435.0;2801.269539511462
+22.05.2017;Kapellenstr. 51;Stabbrandbombe;;Incendiary;2017;;;50.9369478, 7.0123744;Kalk;50.9369478;7.0123744;CardioCliniC;499.0;4770.470030536511
+23.05.2017;Kapellenstr. 51;Stabbrandbombe;;Incendiary;2017;;;50.9369478, 7.0123744;Kalk;50.9369478;7.0123744;CardioCliniC;499.0;4770.470030536511
+25.05.2017;Stadtwald;Stabbrandbombe;;Incendiary;2017;;;50.9296462, 6.8970042;Lindenthal;50.9296462;6.8970042;St. Elisabeth Krankenhaus;649.0;3891.792582269715
+31.05.2017;Butzweilerhofallee 2;2,5 Zentner Englisch;125.0;High-explosive;2017;;;50.9844762, 6.887751;Ossendorf;50.9844762;6.887751;Heilig-Geist-Krankenhaus;1065.0;4333.002997089893
+06.06.2017;Viktor-Schnitzlerstr. 41;1 Zentner amerikanisch;50.0;High-explosive;2017;;;50.9192173, 6.8935031;Lindenthal;50.9192173;6.8935031;St. Elisabeth Krankenhaus;588.0;4744.99310951915
+29.06.2017;Neusser Landstr. 4;10 Zentner amerikanisch;500.0;High-explosive;2017;;;51.0192673, 6.9178579;Fühlingen;51.0192673;6.9178579;Heilig-Geist-Krankenhaus;3072.0;8354.127995482515
+08.09.2017;Flughafenstr. 1 (Militärischer Bereich);5 Zentner;250.0;High-explosive;2017;;;50.856412, 7.1120369;Wahnheide;50.856412;7.1120369;Mattner-Klinik;4753.0;15345.916334792497
+17.10.2017;Anna-Lindhstr. Ecke Butzweilerhofallee;20 KG Kleinbombe engl. Bauart;20.0;High-explosive;2017;;;50.9845496, 6.8926658;Ossendorf;50.9845496;6.8926658;Heilig-Geist-Krankenhaus;2372.0;5660.85938953366
+20.10.2017;Flughafen Köln/Bonn;Granate;;Grenade;2017;;;50.8677818, 7.138961;Grengel;50.8677818;7.138961;Mattner-Klinik;5950.0;16104.410707274168
+11.12.2017;Godorfer Hauptstr. 79;5 Zentner englisch;250.0;High-explosive;2017;;;50.8496866, 6.9754619;Godorf;50.8496866;6.9754619;links vom Rhein;4528.0;10934.650416083063
+18.12.2017;Ingeborgstr. 15;5 Zentner amerikanisch;250.0;High-explosive;2017;;;50.9035851, 7.0308476;Ensen;50.9035851;7.0308476;Alexianer Krankenhaus;979.0;7612.062655323541
+19.01.2018;Drieschstr. 6;10 Zentner zwei Zünder;500.0;High-explosive;2018;;;50.9106998, 7.0188914;Westhoven;50.9106998;7.0188914;Alexianer Krankenhaus;2127.0;6464.0810983318515
+21.02.2018;Hohenstaufenstr. 20;10 Zentner;500.0;High-explosive;2018;;;50.9018743, 7.0548641;Gremberghoven;50.9018743;7.0548641;Alexianer Krankenhaus;967.0;9091.970677932373
+23.02.2018;Rheinparkweg;Rohr;;Other;2018;;;50.9449359, 6.9728029;Deutz;50.9449359;6.9728029;St. Marien-Hospital;784.0;1890.0314297997027
+13.03.2018;Bahnhofplatz 7a;5 Zentner;250.0;High-explosive;2018;;;50.9028123, 7.0536745;Gremberghoven;50.9028123;7.0536745;Alexianer Krankenhaus;940.0;8965.373286440055
+05.04.2018;Ufer Str. (Haus Berger);Stabbrandbombe;;Incendiary;2018;;;50.8907787, 7.0223414;Rodenkirchen;50.8907787;7.0223414;Alexianer Krankenhaus;1632.0;8169.699331915579
+07.04.2018;Schallstr. 6;5 Zentner, ohne Zünder;250.0;High-explosive;2018;;;50.9297104, 6.9194442;Lindenthal;50.9297104;6.9194442;St.Hildegardis Krankenhaus;338.0;2610.848992530219
+23.01.2019;Deutz-Mülheimer-Str. 129;Granate (50-60 cm lang);;Grenade;2019;;;50.9487254, 6.9864235;Mülheim;50.9487254;6.9864235;St. Marien-Hospital;1698.0;2851.9927865089912
+06.02.2019;Mülheimer-Hafen;5 Zentner, amerikanisch;250.0;High-explosive;2019;;;50.9534922, 6.9832491;Mülheim;50.9534922;6.9832491;Kinderkrankenhaus;1549.0;2737.4926198455214
+12.02.2019;Ensener Weg (Weiss), Ackerfläche zwischen Dauergrünland und Haus Auenweg 140;Stabbrandbombe;;Incendiary;2019;;;50.8944879, 7.0560092;Porz;50.8944879;7.0560092;Krankenhaus Porz am Rhein;355.0;9627.263557604501
+19.03.2019;Militärringstr./ Unterer Kommarweg;2 Kampfmittel in Kleingartenanlage;;Other;2019;;;50.8989082, 6.9822925;Marienburg;50.8989082;6.9822925;links vom Rhein;1300.0;5848.625927758986
+22.03.2019;Peter-Baum-Weg;Waldbad Dünnwald, vermeintliche Granate stellte sich als Holzstück heraus;;Grenade;2019;;;50.9946473, 7.059931;Dünnwald;50.9946473;7.059931;Krankenhaus Holweide;3111.0;9629.155039082381
+27.03.2019;Kannebäckerstraße 64;5 Zenter;;High-explosive;2019;;;50.927834, 6.9922073;Humboldt;50.927834;6.9922073;Eduardus-Krankenhaus;997.0;3836.1622670330257
+28.03.2019;Emil-Hoffmann-Straße/Tor 3;Bombenträger für Streubomben;;High-explosive;2019;;;50.866573, 6.9936603;Hahnwald;50.866573;6.9936603;links vom Rhein;2498.0;9470.433964504278
+20.03.2019;Hansestr. 52;5 Zentner;250.0;High-explosive;2019;;;50.9105954, 7.0713781;Gremberghoven;50.9105954;7.0713781;Krankenhaus Porz am Rhein;2427.0;9645.791923026385
+21.03.2019;Hansestr. 52 / Westhovener Aue;5 Zenter;;High-explosive;2019;;;50.9105954, 7.0713781;Gremberghoven;50.9105954;7.0713781;Krankenhaus Porz am Rhein;2427.0;9645.791923026385
+09.04.2019;Venloer Str. 372;Wasserrohr;;Other;2019;;;50.9519344, 6.9144137;Ehrenfeld;50.9519344;6.9144137;Forum Klinik;985.0;1049.0813414844845
+15.04.2019;von-Bodelschwingh-Str.;Brandbombe auf Spiel- und Bolzplatz;;Incendiary;2019;;;50.9835253, 7.0250388;Höhenhaus;50.9835253;7.0250388;MEDECO Zahnklinik Mülheim;2679.0;6920.893760988854
+24.04.2019;Kendenicher Str. 85;5 Zenter, Langzeitzünder;;High-explosive;2019;;;50.9018449, 6.935052;Zollstock;50.9018449;6.935052;St. Antonius Krankenhaus;2403.0;4994.9066965143875
+29.04.2019;Grünstr.;5 Zentner;250.0;High-explosive;2019;;;50.9549661, 6.9994719;Mülheim;50.9549661;6.9994719;MEDECO Zahnklinik Mülheim;969.0;3875.841791868901
+06.05.2019;Erlenweg;5 Zentner;250.0;High-explosive;2019;;;51.0006101, 6.8515488;Esch;51.0006101;6.8515488;Heilig-Geist-Krankenhaus;5192.0;8955.183642422668
+04.06.2019;Leybergstr. 1;Objekt in Eierfrom, ca. 40 cm lang;;Other;2019;;;50.9173762, 6.9330551;Sülz;50.9173762;6.9330551;Ev. Krankenhaus Weyertal;1236.0;3333.5742667557934
+04.06.2019;Albertus-Magnus-Platz;Batterien eines Panzers ;;Other;2019;;;50.9278032, 6.9276222;Lindenthal;50.9278032;6.9276222;Ev. Krankenhaus Weyertal;162.0;2417.5626476207776
+05.06.2019;Albertus-Magnus-Platz;rauchende Phosphorbombe;;Incendiary;2019;;;50.9278032, 6.9276222;Lindenthal;50.9278032;6.9276222;Ev. Krankenhaus Weyertal;162.0;2417.5626476207776
+05.07.2019;Kasselberger Weg Ecke Auf dem Herbst;3,7 cm Sprenggranate amer. Bauart;0.68;Grenade;2019;;;51.0392213, 6.9355874;Merkenich;51.0392213;6.9355874;Heilig-Geist-Krankenhaus;5314.0;10364.104228318702
+08.07.2019;Erlenweg 39;5 Zentner englisch;250.0;High-explosive;2019;;;50.9659554, 6.8933053;Bickendorf;50.9659554;6.8933053;St. Franziskus-Hospital;2142.0;4287.093074164793
+19.07.2019;Eiler Str. 3;5 Zentner, Ohne Zünder;250.0;High-explosive;2019;;;50.9123379, 7.0796215;Heumar;50.9123379;7.0796215;Universitätskliniken;1737.0;3861.650734824973
+19.07.2019;Eiler Str. 3;2 x 5 Zentner (deutsch u. amerikanisch), ohne Zünder;250.0;High-explosive;2019;;;50.9123379, 7.0796215;Heumar;50.9123379;7.0796215;Universitätskliniken;1737.0;3861.650734824973
+01.08.2019;Harry-Kloepfer-Straße 1;10 Zentner, amerikanisch Heckzünder;500.0;High-explosive;2019;;;50.875204, 6.9190561;Rondorf;50.875204;6.9190561;links vom Rhein;4363.0;7943.220693882365
+06.08.2019;Geisbergstr. 47 a;5 Zentner englisch, Langzeitzünder;250.0;High-explosive;2019;;;50.9034526, 6.9246244;Klettenberg;50.9034526;6.9246244;Universitätskliniken;2367.0;4986.193072483924
+07.08.2019;Robert-Koch-Str./ Gyrhofstr.;5 Zentner englisch, Aufschlagzünder;250.0;High-explosive;2019;;;51.0020519, 6.8789843;Pesch;51.0020519;6.8789843;Heilig-Geist-Krankenhaus;3374.0;7776.053114008943
+08.08.2019;Kalkberg;"Granate (50-60 cm lang); bewegt";;Grenade;2019;;;50.9478447, 6.9986764;Kalk;50.9478447;6.9986764;Ev. Krkhs. Kalk;1055.0;3701.310254650062
+09.08.2019;Egonstr.76;Signalbombe, leer,;;High-explosive;2019;;;50.9894955, 6.9855655;Stammheim;50.9894955;6.9855655;St. Agatha Krankenhaus;1793.0;5553.9168336431
+13.08.2019;Neusser Wall 33;Rohr;;Other;2019;;;50.9573713, 6.9611612;Neustadt/Nord;50.9573713;6.9611612;Kinderkrankenhaus;672.0;1635.1764390361789
+15.08.2019;Briedeler Str. 14;5 Zentner englisch, Langzeitzünder;250.0;High-explosive;2019;;;50.9134953, 6.9378695;Zollstock;50.9134953;6.9378695;Ev. Krankenhaus Weyertal;1775.0;3684.4669156754526
+31.08.2019;Kasselberger Weg;Granate;;Grenade;2019;;;51.0392213, 6.9355874;Merkenich;51.0392213;6.9355874;Heilig-Geist-Krankenhaus;5314.0;10364.104228318702
+02.09.2019;Grüner Weg Ehrenfeld;5 Zentner englisch, Aufschlagzünder;250.0;High-explosive;2019;;;50.9483034, 6.9136155;Ehrenfeld;50.9483034;6.9136155;St. Franziskus-Hospital;707.0;2273.686395884048
+07.09.2019;Am Escher Weg;Granate;;Grenade;2019;;;51.0412214, 6.8497651;Roggendorf/Thenhoven;51.0412214;6.8497651;Heilig-Geist-Krankenhaus;5609.0;10684.444651654758
+13.09.2019;Leybergstraße;5 Zentner;250.0;High-explosive;2019;;;50.9173833, 6.9307712;Sülz;50.9173833;6.9307712;Ev. Krankenhaus Weyertal;1264.0;3316.1796456954175
+25.09.2019;Konrad-Adenauer-Straße 25;50Kg, amerikanisch, ohne Zünder;;High-explosive;2019;;;50.8919676, 6.9867138;Rodenkirchen;50.8919676;6.9867138;links vom Rhein;504.0;6678.621855061205
+29.09.2019;Gremberger Str.;KBD Verdachtspunkt nicht bestätigt, Schlacke;;Other;2019;;;50.9306888, 6.9949402;Humboldt;50.9306888;6.9949402;Ev. Krankenhaus Weyertal;612.0;2368.3297274098904
+01.10.2019;Merkenicher Str. 206;amerikanische Phosphorgranate mit 81mm Durchmesser;;Incendiary;2019;;;50.9908012, 6.9605265;Niehl;50.9908012;6.9605265;St. Agatha Krankenhaus;385.0;5059.528513045856
+07.10.2019;Kapellenstr. 65, 51103 Köln;10 Zentner, englisch, Heckzünder;500.0;High-explosive;2019;;;50.9345115, 7.0146669;Kalk;50.9345115;7.0146669;CardioCliniC;813.0;4991.372996929794
+08.10.2019;Richard-Byrdstr./Melli-Beesestr.;Sprengranate (Meldung an Putzer);;Grenade;2019;;;50.9884622, 6.8863128;Ossendorf;50.9884622;6.8863128;Heilig-Geist-Krankenhaus;2697.0;6281.3182213721875
+14.10.2019;Scheffelstr.30;10 zentner amerikanisch, Heckzünder;500.0;High-explosive;2019;;;50.9246821, 6.9094585;Lindenthal;50.9246821;6.9094585;Universitätskliniken;607.0;3502.8002364644153
+15.10.2019;Weidenweg;Sprengung 10 Zentner;500.0;High-explosive;2019;;;50.901474, 6.9930372;Gremberg;50.901474;6.9930372;links vom Rhein;1386.0;5974.366159348458
+07.11.2019;Deutzer Ring;5 Zentner mit Front- und Heckzünder;250.0;High-explosive;2019;;;50.9326919, 6.9743046;Deutz;50.9326919;6.9743046;Eduardus-Krankenhaus;422.0;2495.9286908861527
+21.11.2019;Wuppertaler Str. 30;2,5 Zentner mit Heckaufschlagzünder;125.0;High-explosive;2019;;;50.9594276, 7.0232303;Buchheim;50.9594276;7.0232303;MEDECO Zahnklinik Mülheim;1286.0;5611.464418810126
+22.11.2019;Karlheinz-Steimel-Weg;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.9114605, 6.9350415;Zollstock;50.9114605;6.9350415;Universitätskliniken;1860.0;3941.664986417837
+23.11.2019;Karlheinz-Steimel-Weg;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.9114605, 6.9350415;Zollstock;50.9114605;6.9350415;Universitätskliniken;1860.0;3941.664986417837
+26.11.2019;Karlheinz-Steimel-Weg;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.9114605, 6.9350415;Zollstock;50.9114605;6.9350415;Universitätskliniken;1860.0;3941.664986417837
+27.11.2019;Karlheinz-Steimel-Weg;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.9114605, 6.9350415;Zollstock;50.9114605;6.9350415;Universitätskliniken;1860.0;3941.664986417837
+07.12.2019;Loorweg 87 (Po Langel);Panzerabwehrrakete ;;Other;2019;;;50.8557169, 7.0241521;Langel;50.8557169;7.0241521;Mattner-Klinik;3650.0;11464.311393576654
+10.12.2019;Subbelrather Str.;Nebelgranate;;Grenade;2019;;;50.9523782, 6.9243168;Ehrenfeld;50.9523782;6.9243168;Forum Klinik;1006.0;1079.5743793596475
+16.12.2019;Am Westhover Berg 39;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.903449, 7.0250984;Westhoven;50.903449;7.0250984;Alexianer Krankenhaus;1321.0;7311.055774377574
+18.12.2019;Ensener Weg  ;5 Zentner mit Heckaufschlagzünder;250.0;High-explosive;2019;;;50.8944879, 7.0560092;Porz;50.8944879;7.0560092;Krankenhaus Porz am Rhein;355.0;9627.263557604501
+07.10.2025;Olympiaweg 20;eine britische 10-Zentner-Bombe mit Heckaufschlagzünder;500.0;High-explosive;2025;Weltkriegsbombe in Köln-Müngersdorf gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27959/index.html;50.9334498, 6.8797805;Müngersdorf;50.9334498;6.8797805;Privatklinik Dr. Stettner;316.0;1650.190800869046
+16.05.2025;Gleueler Straße;eine amerikanische 5-Zentner-Bombe mit einem Heckaufschlagzünder;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Lindenthal gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27598/index.html;50.9118777, 6.8848759;Lindenthal;50.9118777;6.8848759;St. Elisabeth Krankenhaus;1601.0;5735.378728049176
+12.07.2025;Joseph-Stelzmann-Straße 20;5-Zentner-Weltkriegsbombe;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Lindenthal gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27745/index.html;50.92409989208062, 6.920595809526972;Lindenthal;50.92409989208062;6.920595809526972;Universitätskliniken;176.0;3034.283012186555
+12.06.2026;Köhlstraße in Köln-Ossendorf ;amerikanische 50-Kilo-Bomben mit Aufschlagzünder;50.0;High-explosive;2026;Weltkriegsbomben in Köln-Ossendorf gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28470/index.html;50.9731097, 6.8954969;Ossendorf;50.9731097;6.8954969;St. Franziskus-Hospital;2610.0;4624.965616939034
+26.02.2026;Neubrück, Kalk;2 Kampfmittel ;;Other;2026;Weltkriegsbomben in Neubrück gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28223/index.html;50.933817899433045, 7.063191630699268;Neubrück;50.933817899433045;7.063191630699268;Rhein. Kliniken Köln (LKH);786.0;8333.295233823079
+27.03.2026;Robert-Perthel-Straße 2;eine 10-Zentner-Bombe mit Heckaufschlagzünder;500.0;High-explosive;2026;Weltkriegsbombe in Köln-Bilderstöckchen gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28302/index.html;50.97702457721561, 6.921604810401817;Bilderstöckchen;50.97702457721561;6.921604810401817;Heilig-Geist-Krankenhaus;1671.0;3822.692135627766
+27.08.2025;Sürther Straße/Grüngürtelstraße;eine englische 5-Zentner-Bombe mit Heckaufschlagzünder;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Rodenkirchen gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27825/index.html;50.8703914, 7.0048934;Rodenkirchen;50.8703914;7.0048934;links vom Rhein;2256.0;9393.65227717896
+04.02.2026;Rather Kirchweg/Pohlstadtsweg;eine amerikanische 2.5-Zentner-Bombe (125 Kilogramm) mit Heckaufschlagzünder;125.0;High-explosive;2026;Weltkriegsbombe in Köln-Neubrück gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28181/index.html;50.9398848, 7.0651491;Brück;50.9398848;7.0651491;RehaNova;1036.0;8384.454498785395
+10.07.2026;Florastraße Köln-Nippes;eine amerikanische 10-Zentner-Bombe (500 Kilogramm) mit Front- und Heckaufschlagzünder;500.0;High-explosive;2026;Weltkriegsbombe in Köln-Nippes gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28548/index.html;50.959837174985495, 6.966619474980692;Nippes;50.959837174985495;6.966619474980692;Kinderkrankenhaus;293.0;2095.469117092156
+15.04.2026;Siegburger Str. 110;eine amerikanisch-britische 125-Kilo-Bombe mit Heckaufschlagzünder;125.0;High-explosive;2026;Weltkriegsbombe in Köln-Deutz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28329/index.html;50.9247115, 6.9780785;Deutz;50.9247115;6.9780785;Ev. Krankenhaus Weyertal;670.0;2536.0231971313956
+18.09.2025;Röntgenstraße in Köln-Porz;eine amerikanische 5-Zentner-Bombe mit Heckaufschlagzünder;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Porz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27903/index.html;50.8860279, 7.0648524;Porz;50.8860279;7.0648524;Mattner-Klinik;773.0;10693.996464451597
+17.04.2025;Greinstraße in Köln-Sülz;eine 5-Zentner-Bombe mit Langzeitzünder;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Sülz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27510/index.html;50.9226531, 6.9339635;Sülz;50.9226531;6.9339635;Ev. Krankenhaus Weyertal;798.0;2753.1297029200664
+17.06.2025;Fuchskaulenweg;eine englische 2.5-Zentner-Bombe (125 Kilogramm) mit einem Heckaufschlagzünder;125.0;High-explosive;2025;Weltkriegsbombe in Köln-Rodenkirchen gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27675/index.html;50.8837759, 7.0132386;Rodenkirchen;50.8837759;7.0132386;links vom Rhein;1589.0;8398.039323253777
+30.06.2026;Adalbert-Stifter-Weg ;eine amerikanische 2.5-Zentner-Bombe (125 Kilogramm) mit Aufschlagzünder;125.0;High-explosive;2026;Weltkriegsbombe in Köln-Rodenkirchen gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28526/index.html;50.8880253, 7.0076467;Rodenkirchen;50.8880253;7.0076467;links vom Rhein;1091.0;7786.995665994311
+27.08.2025;Schillingsrotter Str. 99;eine englische 5-Zentner-Bombe mit Heckaufschlagzünder;250.0;High-explosive;2025;Weltkriegsbombe in Köln-Hahnwald gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27832/index.html;50.8823858252852, 6.987777748578467;Rodenkirchen;50.8823858252852;6.987777748578467;links vom Rhein;800.0;7683.294201677233
+08.05.2026;Am Mönchshof 2-4;eine amerikanische 10-Zentner-Bombe mit Heckaufschlagzünder;500.0;High-explosive;2026;Weltkriegsbombe in Köln-Lindenthal gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28394/index.html;50.922530573809304, 6.898155748613862;Lindenthal;50.922530573809304;6.898155748613862;St. Elisabeth Krankenhaus;148.0;4259.974277611219
+28.04.2026;Nesselrodestraße 32;eine 50-Kilo-Bombe;50.0;High-explosive;2026;Weltkriegsbombe in Köln-Niehl gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/28360/index.html;50.977831305138935, 6.968304836132505;Niehl;50.977831305138935;6.968304836132505;St. Agatha Krankenhaus;1201.0;3847.0524031887817
+02.06.2025;Deutzer Werft;20-Zentner-Bombe;1000.0;High-explosive;2025;Weltkriegsbomben in Köln-Deutz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27633/index.html;50.93407936702106, 6.969689266001839;Deutz;50.93407936702106;6.969689266001839;Eduardus-Krankenhaus;760.0;2146.169515352881
+02.06.2025;Deutzer Werft;20-Zentner-Bombe;1000.0;High-explosive;2025;Weltkriegsbomben in Köln-Deutz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27633/index.html;50.93407936702106, 6.969689266001839;Deutz;50.93407936702106;6.969689266001839;Eduardus-Krankenhaus;760.0;2146.169515352881
+02.06.2025;Deutzer Werft;10-Zentner-Bombe;500.0;High-explosive;2025;Weltkriegsbomben in Köln-Deutz gefunden;https://www.stadt-koeln.de/politik-und-verwaltung/presse/mitteilungen/27633/index.html;50.93407936702106, 6.969689266001839;Deutz;50.93407936702106;6.969689266001839;Eduardus-Krankenhaus;760.0;2146.169515352881
+27.04.2017;Butzweilerhofallee;2,5 Zentner englisch;125.0;High-explosive;2017;;;50.9846836, 6.8889794;Ossendorf;50.9846836;6.8889794;Heilig-Geist-Krankenhaus;1298.0;4055.8788623318947
+27.04.2017;Butzweilerhofallee;1 Zentner amerikanisch;50.0;High-explosive;2017;;;50.9846836, 6.8889794;Ossendorf;50.9846836;6.8889794;Heilig-Geist-Krankenhaus;1298.0;4055.8788623318947
+15.05.2019;Longericher Str. 335;10 Zentner;500.0;High-explosive;2019;;;50.9893647, 6.9176613;Longerich;50.9893647;6.9176613;Heilig-Geist-Krankenhaus;555.0;5186.981085138232
+15.05.2019;Longericher Str. 335;5 Zentner;250.0;High-explosive;2019;;;50.9893647, 6.9176613;Longerich;50.9893647;6.9176613;Heilig-Geist-Krankenhaus;555.0;5186.981085138232
+15.05.2019;Longericher Str. 335;5 Zentner;250.0;High-explosive;2019;;;50.9893647, 6.9176613;Longerich;50.9893647;6.9176613;Heilig-Geist-Krankenhaus;555.0;5186.981085138232
